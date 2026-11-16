@@ -1,8 +1,11 @@
 name: Send alert confirmation emails
 
+# Email alerts are switched off for now, so this doesn't run on a schedule.
+# To switch email on: finish "Price alerts → Setup" in black-friday-tracker/README.md,
+# then uncomment the schedule below (it runs every 15 minutes).
 on:
-  schedule:
-    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may run it a few minutes late)
+  # schedule:
+  #   - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 permissions:
