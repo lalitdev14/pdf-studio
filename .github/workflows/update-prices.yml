@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-prices
+  group: alert-emails
   cancel-in-progress: false
 
 jobs:
@@ -40,3 +40,12 @@ jobs:
           git diff --cached --quiet && echo "No price changes" && exit 0
           git commit -m "Update Black Friday prices ($(date -u +%F))"
           git push
+      - name: Email price alerts
+        working-directory: black-friday-tracker
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_FROM: ${{ secrets.ALERT_FROM }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/send-alerts.mjs
