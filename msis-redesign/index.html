@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NYU Courant MSIS</title>
+<meta name="description" content="Master of Science in Information Systems at NYU Courant: computer science at Courant plus business at Stern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a violet hero that states the two-school idea, a sticky in-page nav,
+   then alternating plain and tinted bands. One accent (NYU violet), neutrals biased toward it. */
+:root{
+  --violet:#57068c;      /* NYU violet, primary accent */
+  --violet-ink:#3b0460;
+  --violet-soft:#f2ebf8;
+  --stern:#0f6b6b;       /* teal: marks Stern courses */
+  --stern-soft:#e3f2f1;
+  --courant:#57068c;     /* violet: marks Courant courses */
+  --bg:#ffffff;
+  --band:#f7f5fa;
+  --fg:#1d1824;
+  --muted:#5d5568;
+  --line:#e4dfeb;
+  --card:#ffffff;
+  --hero-fg:#ffffff;
+  --hero-muted:#e2d4ef;
+  --focus:#c99bff;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wrap:1160px;
+  --radius:10px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --violet:#b98ae0; --violet-ink:#d9c2ef; --violet-soft:#2a1e36;
+    --stern:#5fc4c0; --stern-soft:#14302f; --courant:#b98ae0;
+    --bg:#141118; --band:#1b1720; --fg:#ece8f1; --muted:#a79fb2; --line:#2f2938; --card:#1f1a26;
+    --hero-fg:#ffffff; --hero-muted:#d9c8ea; --focus:#e0c4ff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --violet:#b98ae0; --violet-ink:#d9c2ef; --violet-soft:#2a1e36;
+  --stern:#5fc4c0; --stern-soft:#14302f; --courant:#b98ae0;
+  --bg:#141118; --band:#1b1720; --fg:#ece8f1; --muted:#a79fb2; --line:#2f2938; --card:#1f1a26;
+  --hero-fg:#ffffff; --hero-muted:#d9c8ea; --focus:#e0c4ff;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+a{color:var(--violet)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font:600 .78rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
+.lede{color:var(--muted);font-size:1.12rem;max-width:62ch}
+.section{padding-block:clamp(56px,8vw,96px)}
+.section.tint{background:var(--band)}
+.section-head{display:grid;gap:12px;margin-bottom:36px;max-width:760px}
+
+/* ---------- Site header (department chrome) ---------- */
+.site{background:#111;color:#fff;border-bottom:4px solid #57068c}
+.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:10px;color:#fff;text-decoration:none;font-family:var(--display)}
+.brand b{font-weight:800;letter-spacing:.02em}
+.brand span{font-weight:500;opacity:.8;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
+.site nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.site nav a{color:#ddd;text-decoration:none;font:600 .82rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:10px 10px;border-radius:6px;display:block}
+.site nav a:hover,.site nav a[aria-current]{color:#fff;background:#2a2a2a}
+.menu-btn{display:none;background:none;border:1px solid #555;color:#fff;border-radius:6px;padding:8px 12px;font:600 .85rem var(--body);cursor:pointer}
+@media (max-width:900px){
+  .menu-btn{display:block}
+  .site nav{display:none;width:100%}
+  .site nav.open{display:block}
+  .site .wrap{flex-wrap:wrap}
+  .site nav ul{flex-direction:column;padding-bottom:8px}
+}
+
+/* ---------- Admissions banner ---------- */
+.banner{background:var(--violet-soft);border-bottom:1px solid var(--line)}
+.banner .wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-block:10px;font-weight:600;font-size:.98rem;text-align:center}
+.banner a{color:var(--violet);font-weight:700}
+
+/* ---------- Hero ---------- */
+.hero{background:radial-gradient(1200px 500px at 85% 20%,#7a1fb8 0%,transparent 60%),linear-gradient(160deg,#3b0460,#57068c 70%);color:var(--hero-fg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:clamp(56px,8vw,96px)}
+.crumbs{font-size:.88rem;color:var(--hero-muted);margin-bottom:18px}
+.crumbs a{color:var(--hero-muted);text-decoration:none}
+.crumbs a:hover{color:#fff;text-decoration:underline}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#e8cfff}
+.hero .lede{color:var(--hero-muted);margin-top:18px;font-size:1.18rem}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 1rem/1 var(--body);padding:14px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-light{background:#fff;color:#3b0460}
+.btn-ghost{border-color:rgba(255,255,255,.55);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-primary{background:var(--violet);color:var(--bg)}
+
+/* two-school diagram */
+.venn{position:relative;aspect-ratio:1.25/1;width:100%;max-width:440px;justify-self:center}
+.venn .c{position:absolute;top:8%;width:62%;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;padding:0 9%;font-family:var(--display);transition:transform .3s ease}
+.venn .c span,.venn .c small{max-width:48%}
+.venn .c small{display:block;font:500 .78rem/1.3 var(--body);opacity:.85;margin-top:4px;letter-spacing:.02em}
+.venn .left{left:0;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.55);align-items:flex-start;text-align:left}
+.venn .right{right:0;background:rgba(95,196,192,.18);border:2px solid #7fd6d1;align-items:flex-end;text-align:right}
+.venn .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#3b0460;font:800 1.05rem/1 var(--display);padding:12px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25);letter-spacing:.04em}
+.venn:hover .left{transform:translateX(-6px)}
+.venn:hover .right{transform:translateX(6px)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.venn{max-width:360px}}
+
+/* ---------- Quick facts ---------- */
+.facts{background:var(--bg);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.fact{padding:28px 20px;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0;padding-left:0}
+.fact b{display:block;font:800 2.2rem/1 var(--display);color:var(--violet);font-variant-numeric:tabular-nums}
+.fact span{display:block;margin-top:8px;color:var(--muted);font-size:.95rem;line-height:1.35}
+@media (max-width:760px){.facts .wrap{grid-template-columns:1fr 1fr}.fact{padding:22px 14px}.fact:nth-child(3){border-left:0;padding-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- Sticky in-page nav ---------- */
+.subnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.subnav ul{display:flex;gap:4px;list-style:none;margin:0;padding:8px 0;overflow-x:auto;scrollbar-width:none}
+.subnav a{display:block;white-space:nowrap;text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem;padding:8px 14px;border-radius:999px}
+.subnav a:hover{color:var(--fg);background:var(--band)}
+.subnav a.active{color:var(--violet);background:var(--violet-soft)}
+
+/* ---------- Overview ---------- */
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.overview .body{display:grid;gap:18px;color:var(--fg);min-width:0}
+.overview .body p{max-width:62ch}
+.pillars{display:grid;gap:14px}
+.pillar{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.pillar .ico{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--violet-soft);color:var(--violet)}
+.pillar.stern .ico{background:var(--stern-soft);color:var(--stern)}
+.pillar p{color:var(--muted);font-size:.98rem;margin-top:4px}
+.note{border-left:3px solid var(--violet);padding:4px 0 4px 14px;color:var(--muted);font-size:.98rem}
+@media (max-width:860px){.overview{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- Requirements ---------- */
+.req-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.splitbar{display:flex;height:64px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.splitbar button{flex:1;border:0;cursor:pointer;font:700 1rem var(--display);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;transition:flex .3s ease,filter .2s}
+.splitbar .s{background:var(--stern)}
+.splitbar .k{background:var(--courant)}
+.splitbar button:hover,.splitbar button[aria-pressed="true"]{flex:1.35}
+.splitbar button[aria-pressed="false"]{filter:saturate(.55) brightness(.95)}
+:root[data-theme="dark"] .splitbar button,.splitbar button{color:var(--bg)}
+.split-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-top:8px}
+.req-detail{margin-top:22px;padding:22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);min-height:150px}
+.req-detail ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.req-list{display:grid;gap:12px}
+.req-item{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.req-item .tag{font:500 .78rem/1 var(--mono);padding:6px 8px;border-radius:6px;background:var(--violet-soft);color:var(--violet);white-space:nowrap}
+.req-item p{color:var(--muted);font-size:.97rem}
+.req-item strong{color:var(--fg)}
+@media (max-width:860px){.req-grid{grid-template-columns:1fr}}
+
+/* ---------- Curriculum explorer ---------- */
+.explorer-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:var(--muted);font:600 .95rem var(--body);padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--violet);color:var(--bg)}
+.search{position:relative;flex:1;max-width:320px;min-width:200px}
+.search input{width:100%;font:400 1rem var(--body);padding:11px 14px 11px 38px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 .88rem var(--body);padding:7px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--violet);color:var(--violet);background:var(--violet-soft)}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.course{position:relative;display:grid;gap:10px;align-content:start;padding:18px 18px 16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--fg);transition:border-color .2s,transform .2s}
+.course:hover{border-color:var(--violet);transform:translateY(-2px)}
+.course .code{font:500 .8rem/1 var(--mono);color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.s{background:var(--stern)}.dot.k{background:var(--courant)}
+.course h3{font-size:1.06rem;line-height:1.25}
+.course .meta{display:flex;gap:6px;flex-wrap:wrap}
+.course .meta span{font-size:.78rem;color:var(--muted);background:var(--band);padding:3px 8px;border-radius:999px}
+.course.capstone{border:2px solid var(--violet);background:linear-gradient(var(--violet-soft),var(--card))}
+.course .badge{position:absolute;top:14px;right:14px;font:700 .7rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--violet);padding:5px 8px;border-radius:999px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius)}
+.foot-note{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+/* ---------- ITP feature ---------- */
+.itp{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.itp .left{padding:clamp(28px,4vw,48px);display:grid;gap:16px;align-content:start;min-width:0}
+.itp .right{background:linear-gradient(160deg,#3b0460,#57068c);color:#fff;padding:clamp(28px,4vw,48px);display:grid;gap:14px;align-content:center}
+.itp .right h3{color:#fff}
+.itp-steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.itp-steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;color:#eadcf6}
+.itp-steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);font:700 .9rem var(--display);color:#fff}
+.partners{display:flex;gap:8px;flex-wrap:wrap}
+.partners span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--violet-soft);color:var(--violet)}
+@media (max-width:860px){.itp{grid-template-columns:1fr}}
+
+/* ---------- Careers ---------- */
+.careers{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.tabs{display:grid;gap:8px}
+.tab{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:16px 18px;border-radius:var(--radius);cursor:pointer;font:700 1.02rem var(--display);display:flex;justify-content:space-between;align-items:center}
+.tab small{font:500 .85rem var(--body);color:var(--muted)}
+.tab[aria-selected="true"]{border-color:var(--violet);background:var(--violet-soft);color:var(--violet)}
+.panel{padding:28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);min-width:0}
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:18px}
+.role{padding:16px;border-radius:8px;background:var(--band);font-weight:600;display:flex;gap:10px;align-items:center}
+.role svg{color:var(--violet);flex:none}
+@media (max-width:760px){.careers{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr)}.tab{flex-direction:column;align-items:flex-start;gap:4px;padding:12px;font-size:.92rem}}
+
+/* ---------- FAQ ---------- */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 20px;font:700 1.05rem var(--display);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--violet);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:var(--muted);max-width:70ch}
+
+/* ---------- Apply CTA ---------- */
+.apply{background:var(--violet);color:var(--bg)}
+.apply .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding-block:56px}
+.apply h2{color:var(--bg)}
+.apply p{opacity:.9;margin-top:8px}
+.apply .btn-light{background:var(--bg);color:var(--violet)}
+
+/* ---------- Footer ---------- */
+footer{background:#111;color:#bbb;font-size:.93rem}
+footer .wrap{padding-block:48px 28px}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
+footer h4{font:700 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:#fff;margin:0 0 14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:#cfcfcf;text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer address{font-style:normal;line-height:1.6}
+.fbottom{border-top:1px solid #2a2a2a;margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;color:#8a8a8a}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid > :first-child{grid-column:1/-1}}
+
+.draft-flag{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:#111;color:#fff;font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;opacity:.85}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="https://cs.nyu.edu/"><b>NYU Courant</b><span>Computer Science</span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav id="siteNav" aria-label="Department">
+      <ul>
+        <li><a href="https://cs.nyu.edu/">About</a></li>
+        <li><a href="https://cs.nyu.edu/">Research</a></li>
+        <li><a href="https://cs.nyu.edu/">People</a></li>
+        <li><a href="https://cs.nyu.edu/">Undergraduates</a></li>
+        <li><a href="https://cs.nyu.edu/" aria-current="page">Masters</a></li>
+        <li><a href="https://cs.nyu.edu/">Ph.D.</a></li>
+        <li><a href="https://cs.nyu.edu/">Courses</a></li>
+        <li><a href="https://cs.nyu.edu/">Jobs</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="banner" role="note">
+  <div class="wrap">Applications for the Fall 2027 semester are still open. <a href="#apply">Apply now &rarr;</a></div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="crumbs"><a href="https://cs.nyu.edu/">Computer Science</a> / <a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
+      <p class="eyebrow" style="color:#e8cfff;margin-bottom:14px">Master of Science in Information Systems</p>
+      <h1>Build technology. <em>Lead the business</em> that runs on it.</h1>
+      <p class="lede">The MSIS combines graduate computer science at Courant (GSAS) with business courses at the NYU Stern School of Business, for people who want to work where technical and business decisions meet.</p>
+      <div class="cta-row">
+        <a class="btn btn-light" href="#apply">Apply for Fall 2027</a>
+        <a class="btn btn-ghost" href="#curriculum">Explore the curriculum</a>
+      </div>
+    </div>
+    <div class="venn" aria-label="MSIS sits where Courant computer science and Stern business overlap">
+      <div class="c left"><span>Courant</span><small>Graduate computer science</small></div>
+      <div class="c right"><span>Stern</span><small>Business school courses</small></div>
+      <div class="mid">MSIS</div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="Program at a glance">
+  <div class="wrap">
+    <div class="fact"><b>13</b><span>courses to complete the degree</span></div>
+    <div class="fact"><b>2</b><span>schools: Courant GSAS and NYU Stern</span></div>
+    <div class="fact"><b>1</b><span>real-world team capstone (ITP)</span></div>
+    <div class="fact"><b>3.0</b><span>minimum GPA each semester to stay in good standing</span></div>
+  </div>
+</section>
+
+<nav class="subnav" aria-label="On this page">
+  <div class="wrap">
+    <ul id="subnav">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#curriculum">Courses</a></li>
+      <li><a href="#itp">Capstone (ITP)</a></li>
+      <li><a href="#careers">Careers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="wrap overview">
+    <div class="body">
+      <p class="eyebrow">MSIS overview</p>
+      <h2>Organizations need people who understand both computers and business.</h2>
+      <p>Given today's ubiquitous computing, organizations have a critical need for people who understand, in depth, both computers and business. Many influential technology leaders have strong expertise in technology and business strategy. Successful new products and information systems combine technical quality with smart business strategy, and building them takes clear communication between technical developers, business managers and users.</p>
+      <p>The MSIS program trains students in the core concepts of computing and business so graduates can develop successful careers in management positions that require deep technical skills.</p>
+      <p class="note">MSIS students take the same courses as Courant GSAS computer science graduate students and Stern MBA students. The program is the academic equivalent of an abbreviated combined CS Master's and MBA degree.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div><h3>Computer science at Courant</h3><p>Algorithms, operating systems, databases, networks, cryptography and NLP, taught alongside GSAS CS students.</p></div>
+      </div>
+      <div class="pillar stern">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div><h3>Business at Stern</h3><p>Leadership, finance, accounting, marketing, operations and technology management, in classes with Stern MBA students.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2.2 1-4 3-4.6"/></svg></div>
+        <div><h3>Practice with real clients</h3><p>The Information Technology Project course puts student teams on IT problems at local companies, non-profits and government agencies.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="section tint" id="requirements">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Requirements in a nutshell</p>
+      <h2>13 courses across two schools</h2>
+      <p class="lede">Half of the coursework is at the Stern School of Business and the other half is in Computer Science. Select a side of the bar to see sample courses.</p>
+    </div>
+    <div class="req-grid">
+      <div>
+        <div class="splitbar" role="group" aria-label="Course split">
+          <button class="s" id="splitStern" aria-pressed="false" data-side="stern">Stern &middot; &frac12;</button>
+          <button class="k" id="splitCourant" aria-pressed="false" data-side="courant">Courant CS &middot; &frac12;</button>
+        </div>
+        <div class="split-caption"><span>Business</span><span>Computing</span></div>
+        <div class="req-detail" id="reqDetail" aria-live="polite">
+          <h3>Two schools, one degree</h3>
+          <p style="color:var(--muted);margin-top:8px">Pick Stern or Courant above to preview courses MSIS students typically take there. The full rules are on the <a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/masters-of-science-in-information-systems-msis/">MSIS requirements</a> page.</p>
+        </div>
+      </div>
+      <div class="req-list">
+        <div class="req-item"><span class="tag">COURSES</span><p><strong>13 courses in total</strong>, split between Stern business courses and Courant computer science courses.</p></div>
+        <div class="req-item"><span class="tag">CSCI-GA.3812</span><p><strong>Information Technology Projects is required.</strong> Teams solve IT problems for local corporations, non-profits and government agencies. <a href="#itp">About ITP</a></p></div>
+        <div class="req-item"><span class="tag">GPA &ge; 3.0</span><p><strong>Good academic standing</strong> means keeping a GPA of at least 3.0 (B) every semester.</p></div>
+        <div class="req-item"><span class="tag">FUNDING</span><p><strong>NYU does not provide financial aid</strong> to MSIS students.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section" id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sample courses</p>
+      <h2>Courses MSIS students typically take</h2>
+      <p class="lede">This is a partial list. See the <a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/masters-of-science-in-information-systems-msis/">MSIS requirements</a> page and the course catalog for every offered class.</p>
+    </div>
+
+    <div class="explorer-bar">
+      <div class="seg" role="group" aria-label="School">
+        <button aria-pressed="true" data-school="all">All</button>
+        <button aria-pressed="false" data-school="stern">Stern</button>
+        <button aria-pressed="false" data-school="courant">Courant CS</button>
+      </div>
+      <label class="search" for="courseSearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="courseSearch" type="search" placeholder="Search by name or code" aria-label="Search courses">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Topic"></div>
+    <div class="courses" id="courses"></div>
+    <p class="foot-note"><span class="dot s" style="display:inline-block"></span> Stern School of Business &nbsp;&nbsp; <span class="dot k" style="display:inline-block"></span> Courant Computer Science</p>
+  </div>
+</section>
+
+<!-- ITP -->
+<section class="section tint" id="itp">
+  <div class="wrap">
+    <div class="itp">
+      <div class="left">
+        <p class="eyebrow">Required capstone &middot; CSCI-GA.3812</p>
+        <h2>Information Technology Projects</h2>
+        <p class="lede">ITP gives MSIS students real-world experience solving business problems with IT. Students work in teams on projects for local corporations, non-profits and government agencies.</p>
+        <div class="partners" aria-label="Project partner types">
+          <span>Corporations</span><span>Non-profits</span><span>Government agencies</span>
+        </div>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="https://cs.nyu.edu/~jcf/classes/CSCI-GA.3812-001/nyu-fall2026-itp-course">View the ITP course page</a>
+          <a class="btn" style="border-color:var(--line);color:var(--fg)" href="https://cs.nyu.edu/~jcf/classes/CSCI-GA.3812-001/nyu-fall2026-itp-course#requirements">ITP requirements</a>
+        </div>
+      </div>
+      <div class="right">
+        <h3>How the course works</h3>
+        <ol class="itp-steps">
+          <li>Join a student team and get matched with a partner organization.</li>
+          <li>Work with the partner to define the business problem.</li>
+          <li>Design and build an IT solution as a team.</li>
+          <li>Deliver and present the result to the partner.</li>
+        </ol>
+        <p style="font-size:.85rem;color:#d9c8ea">Draft outline. Final steps will come from the redesigned ITP page.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREERS -->
+<section class="section" id="careers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where graduates go</p>
+      <h2>Management roles that need deep technical skill</h2>
+      <p class="lede">MSIS graduates have excelled in these careers.</p>
+    </div>
+    <div class="careers">
+      <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
+      <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section tint" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>How is MSIS different from the MSCS?</summary><p>MSIS splits coursework between Courant computer science and Stern business courses, and adds the required Information Technology Projects capstone. It is the academic equivalent of an abbreviated combined CS Master's and MBA degree.</p></details>
+      <details><summary>Do MSIS students take classes with MBA students?</summary><p>Yes. MSIS students draw from the same courses as Courant GSAS computer science graduate students and Stern MBA students.</p></details>
+      <details><summary>Is financial aid available?</summary><p>No. NYU does not provide financial aid to MSIS students.</p></details>
+      <details><summary>What GPA do I need to stay in the program?</summary><p>Students must maintain good standing with a GPA of at least 3.0 (B) each semester.</p></details>
+      <details><summary>Where can I find the full degree requirements?</summary><p>See the <a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/masters-of-science-in-information-systems-msis/">MSIS requirements</a> page under Current Students, or contact the department.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div>
+      <h2>Applications for Fall 2027 are open</h2>
+      <p>Join the program that teaches computing and business side by side.</p>
+    </div>
+    <div class="cta-row" style="margin-top:0">
+      <a class="btn btn-light" href="https://cs.nyu.edu/dynamic/masters/prospective-overview/masters-of-science-in-information-systems-msis/">Apply now</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>Computer Science Department</h4>
+        <address>New York University<br>Warren Weaver Hall, Room 305<br>251 Mercer Street<br>New York, NY 10012</address>
+        <p style="margin-top:12px"><a href="https://cs.nyu.edu/">Contact us</a></p>
+      </div>
+      <div><h4>Prospective</h4><ul><li><a href="https://cs.nyu.edu/">MSCS</a></li><li><a href="#overview">MSIS</a></li><li><a href="https://cs.nyu.edu/">MS-DS</a></li><li><a href="https://cs.nyu.edu/">FAQ</a></li></ul></div>
+      <div><h4>Incoming</h4><ul><li><a href="https://cs.nyu.edu/">Checklist</a></li><li><a href="https://cs.nyu.edu/">Orientation</a></li></ul></div>
+      <div><h4>Current students</h4><ul><li><a href="https://cs.nyu.edu/">MSIS requirements</a></li><li><a href="https://cs.nyu.edu/">Student advisement</a></li><li><a href="https://cs.nyu.edu/">Registration</a></li><li><a href="https://cs.nyu.edu/">Internships</a></li><li><a href="https://cs.nyu.edu/">Academic integrity</a></li><li><a href="https://cs.nyu.edu/">Forms</a></li></ul></div>
+      <div><h4>NYU</h4><ul><li><a href="https://cims.nyu.edu/">Courant Institute</a></li><li><a href="https://gsas.nyu.edu/">GSAS</a></li><li><a href="https://www.stern.nyu.edu/">Stern School of Business</a></li><li><a href="https://www.nyu.edu/">Accessibility</a></li></ul></div>
+    </div>
+    <div class="fbottom">
+      <span>New York University is committed to maintaining an environment that encourages and fosters respect for individual values and appropriate conduct among all persons.</span>
+      <span>NYU Courant Institute of Mathematical Sciences</span>
+    </div>
+  </div>
+</footer>
+
+<div class="draft-flag" aria-hidden="true">Redesign draft</div>
+
+<script>
+(function(){
+  // ---------- Data (from the current MSIS page) ----------
+  var ITP_URL = "https://cs.nyu.edu/~jcf/classes/CSCI-GA.3812-001/nyu-fall2026-itp-course";
+  var courses = [
+    {code:"COR1-GB.1302",name:"Leadership in Organizations",school:"stern",topic:"Business core"},
+    {code:"COR1-GB.1303",name:"Firms and Markets",school:"stern",topic:"Business core"},
+    {code:"COR1-GB.1305",name:"Statistics & Data Analysis",school:"stern",topic:"Data & AI"},
+    {code:"COR1-GB.1306",name:"Financial Accounting & Reporting",school:"stern",topic:"Finance"},
+    {code:"COR1-GB.2310",name:"Marketing",school:"stern",topic:"Business core"},
+    {code:"COR1-GB.2311",name:"Foundations of Finance",school:"stern",topic:"Finance"},
+    {code:"COR1-GB.2314",name:"Operations Management",school:"stern",topic:"Business core"},
+    {code:"TECH-GB.2364",name:"Robo Advisors & Systematic Trading",school:"stern",topic:"Finance"},
+    {code:"TECH-GB.3322",name:"Design and Development of Web and Mobile Applications",school:"stern",topic:"Software & systems"},
+    {code:"TECH-GB.3336",name:"Data Science and AI for Business: Managerial",school:"stern",topic:"Data & AI"},
+    {code:"TECH-GB.2348",name:"Dealing with Data",school:"stern",topic:"Data & AI"},
+    {code:"TECH-GB.8850",name:"Financial Information Systems",school:"stern",topic:"Finance"},
+    {code:"CSCI-GA.1170",name:"Fundamental Algorithms",school:"courant",topic:"CS foundations"},
+    {code:"CSCI-GA.2262",name:"Data Communications and Networks",school:"courant",topic:"Software & systems"},
+    {code:"CSCI-GA.2250",name:"Operating Systems",school:"courant",topic:"Software & systems"},
+    {code:"CSCI-GA.2433",name:"Database Systems",school:"courant",topic:"Data & AI"},
+    {code:"CSCI-GA.3812",name:"Information Technology Projects",school:"courant",topic:"Capstone",capstone:true},
+    {code:"CSCI-GA.3210",name:"Introduction to Cryptography",school:"courant",topic:"CS foundations"},
+    {code:"CSCI-GA.2590",name:"Natural Language Processing",school:"courant",topic:"Data & AI"}
+  ];
+  var careers = [
+    {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
+    {key:"it",label:"IT departments",roles:["CIO","VP of IT operations","Systems architect","Internal requirements analyst","Development team leader"]},
+    {key:"consulting",label:"Consulting companies",roles:["Strategic technology consultant"]}
+  ];
+
+  // ---------- Mobile menu ----------
+  var menuBtn=document.getElementById("menuBtn"), siteNav=document.getElementById("siteNav");
+  menuBtn.addEventListener("click",function(){var o=siteNav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o)});
+
+  // ---------- Curriculum explorer ----------
+  var state={school:"all",topic:"All",q:""};
+  var topics=["All"].concat(courses.map(function(c){return c.topic}).filter(function(t,i,a){return a.indexOf(t)===i}));
+  var chipsEl=document.getElementById("chips"), listEl=document.getElementById("courses");
+  topics.forEach(function(t){
+    var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;
+    b.setAttribute("aria-pressed",t==="All");
+    b.addEventListener("click",function(){state.topic=t;chipsEl.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()});
+    chipsEl.appendChild(b);
+  });
+  document.querySelectorAll(".seg button").forEach(function(b){
+    b.addEventListener("click",function(){state.school=b.dataset.school;document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});render()});
+  });
+  document.getElementById("courseSearch").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    var shown=courses.filter(function(c){
+      return (state.school==="all"||c.school===state.school)&&(state.topic==="All"||c.topic===state.topic)&&
+        (!state.q||(c.name+" "+c.code).toLowerCase().indexOf(state.q)>-1);
+    });
+    if(!shown.length){listEl.innerHTML='<div class="empty" style="grid-column:1/-1">No sample courses match. Try another topic or clear the search.</div>';return}
+    listEl.innerHTML=shown.map(function(c){
+      var dot=c.school==="stern"?"s":"k", school=c.school==="stern"?"Stern":"Courant CS";
+      var inner='<span class="code"><span class="dot '+dot+'"></span>'+esc(c.code)+'</span><h3>'+esc(c.name)+'</h3><div class="meta"><span>'+school+'</span><span>'+esc(c.topic)+'</span></div>';
+      if(c.capstone) return '<a class="course capstone" href="'+ITP_URL+'"><span class="badge">Required</span>'+inner+'</a>';
+      return '<div class="course">'+inner+'</div>';
+    }).join("");
+  }
+  render();
+
+  // ---------- Requirements split bar ----------
+  var detail=document.getElementById("reqDetail");
+  document.querySelectorAll(".splitbar button").forEach(function(b){
+    b.addEventListener("click",function(){
+      var side=b.dataset.side;
+      document.querySelectorAll(".splitbar button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+      var list=courses.filter(function(c){return c.school===side}).slice(0,6);
+      var title=side==="stern"?"Stern School of Business":"Courant Computer Science";
+      detail.innerHTML='<h3>'+title+'</h3><p style="color:var(--muted);margin-top:6px">About half of the 13 courses. Sample courses:</p><ul>'+
+        list.map(function(c){return '<li><span style="font-family:var(--mono);font-size:.85em">'+c.code+'</span> '+esc(c.name)+'</li>'}).join("")+
+        '</ul><p style="margin-top:10px"><a href="#curriculum" data-jump="'+side+'">See all '+(side==="stern"?"Stern":"Courant")+' sample courses &rarr;</a></p>';
+      detail.querySelector("[data-jump]").addEventListener("click",function(){
+        var t=document.querySelector('.seg button[data-school="'+side+'"]'); if(t) t.click();
+      });
+    });
+  });
+
+  // ---------- Careers tabs ----------
+  var tabsEl=document.getElementById("careerTabs"), panel=document.getElementById("careerPanel");
+  var check='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>';
+  function showCareer(i){
+    tabsEl.querySelectorAll(".tab").forEach(function(t,j){t.setAttribute("aria-selected",i===j);t.tabIndex=i===j?0:-1});
+    var c=careers[i];
+    panel.innerHTML='<p class="eyebrow">At '+c.label.toLowerCase()+'</p><h3 style="margin-top:8px;font-size:1.5rem">'+c.roles.length+(c.roles.length===1?' typical role':' typical roles')+'</h3><div class="roles">'+
+      c.roles.map(function(r){return '<div class="role">'+check+esc(r)+'</div>'}).join("")+'</div>';
+  }
+  careers.forEach(function(c,i){
+    var b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");
+    b.innerHTML='<span>'+c.label+'</span><small>'+c.roles.length+(c.roles.length===1?' role':' roles')+'</small>';
+    b.addEventListener("click",function(){showCareer(i)});
+    b.addEventListener("keydown",function(e){
+      if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();var n=(i+1)%careers.length;showCareer(n);tabsEl.children[n].focus()}
+      if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();var p=(i-1+careers.length)%careers.length;showCareer(p);tabsEl.children[p].focus()}
+    });
+    tabsEl.appendChild(b);
+  });
+  showCareer(1);
+
+  // ---------- Highlight current section in sub-nav ----------
+  var links=[].slice.call(document.querySelectorAll("#subnav a"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+en.target.id)})}
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    links.forEach(function(l){var s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
