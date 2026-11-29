@@ -49,8 +49,7 @@ var trends = [
 // Add verified faculty here. Empty fields render as placeholders.
 // Optional photo on any entry: photo:"assets/images/faculty/first-last.jpg"
 var FACULTY = [
-  {name:"Prof. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Innovative Technology Projects", ITP_URL]]},
-  {name:"Prof. Oded Regev", title:"Director of Graduate Studies, MS Programs, Computer Science", school:"Courant", courses:[]}
+  {name:"Prof. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Innovative Technology Projects", ITP_URL]]}
 ];
 
 // ---------- Internship companies (from the internship companies slide) ----------
