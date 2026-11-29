@@ -55,6 +55,7 @@
 }
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16.5px/1.7 var(--body);-webkit-font-smoothing:antialiased}
@@ -445,6 +446,37 @@ p{margin:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .stu .li{color:#70b5f9}}
 :root[data-theme="dark"] .stu .li{color:#70b5f9}
 
+/* ---------- Recognition ---------- */
+.hl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.hl{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;overflow:hidden;background:#2b0f13}
+.hl .art{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .5s ease}
+.hl:hover .art{transform:scale(1.04)}
+.hl:nth-child(1) .art{background-image:radial-gradient(circle at 70% 30%,rgba(255,255,255,.35),transparent 40%),linear-gradient(135deg,#3b0460,#7a1a1e)}
+.hl:nth-child(2) .art{background-image:radial-gradient(circle at 30% 40%,rgba(255,214,150,.35),transparent 45%),linear-gradient(160deg,#7a1a1e,#c4483f)}
+.hl:nth-child(3) .art{background-image:radial-gradient(circle at 60% 60%,rgba(201,160,236,.4),transparent 45%),linear-gradient(200deg,#57068c,#1d1824)}
+.hl .cap{position:relative;padding:20px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+.hl .cap h3{font:400 1.45rem/1.2 var(--display);color:#fff}
+.hl .cap p{font-size:.92rem;margin-top:6px;color:#f3e9ea}
+.hl .cap .todo{margin-top:8px;background:rgba(255,255,255,.9)}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.qcard{margin:0;padding:24px;border:1px solid var(--line);background:var(--card);display:grid;gap:14px;align-content:start}
+.qcard blockquote{margin:0;font:300 1.15rem/1.45 var(--display);color:var(--fg)}
+.qcard blockquote::before{content:"\201C";display:block;font:700 2.6rem/1 var(--display);color:var(--red);height:22px}
+.qcard figcaption{font-size:.9rem;color:var(--muted)}
+.qcard figcaption b{display:block;color:var(--fg)}
+.qcard figcaption a{color:var(--red);font-weight:600}
+.qcard.ph{border-style:dashed}
+.ranks{background:#a6252a;color:#fff;margin-top:56px}
+.ranks-inner{display:flex;gap:40px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;padding-block:44px}
+.ranks-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px;flex:1;min-width:0}
+.rank h3{font:300 clamp(1.6rem,2.8vw,2.2rem)/1.15 var(--display);color:#fff;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.5)}
+.rank p{margin-top:14px;font-size:.92rem;color:#f6dcdc}
+.rank a{color:#fff}
+.rank .todo{margin-top:10px;background:#fff}
+.ranks-btn{border:1px solid #fff;color:#fff;border-radius:0;font-weight:600}
+.ranks-btn:hover{background:rgba(255,255,255,.12)}
+@media (max-width:860px){.hl-tiles,.quotes{grid-template-columns:1fr}.hl{min-height:220px}}
+
 /* ---------- FAQ ---------- */
 .faq{display:grid;gap:10px;max-width:860px}
 .faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -527,6 +559,7 @@ footer address{font-style:normal;line-height:1.6}
   <h4>People</h4>
   <ul id="sideNav2">
     <li><a href="#careers">Alumni</a></li>
+    <li><a href="#recognition">Recognition</a></li>
     <li class="has-sub">
       <button class="sub-toggle" type="button" id="curToggle" aria-expanded="false" aria-controls="curSub">Current Students<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="sub" id="curSub" hidden>
@@ -557,6 +590,7 @@ footer address{font-style:normal;line-height:1.6}
       <li><a href="#curriculum">Courses</a></li>
       <li><a href="#itp">ITP Capstone</a></li>
       <li><a href="#careers">Alumni</a></li>
+      <li><a href="#recognition">Recognition</a></li>
       <li><a href="#students">Current Students</a></li>
       <li><a href="#faculty">Faculty</a></li>
       <li><a href="#advisor">Advisor</a></li>
@@ -785,6 +819,27 @@ footer address{font-style:normal;line-height:1.6}
         <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
         <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="section" id="recognition" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Recognition</p>
+      <h2>What analysts say about the program</h2>
+      <p class="lede">Rankings, analyst coverage and press about the MSIS program and NYU.</p>
+    </div>
+    <div class="hl-tiles" id="hlTiles"></div>
+    <div class="wall-bar"><h3>Analyst &amp; press perspectives</h3></div>
+    <div class="quotes" id="quotes"></div>
+    <div class="ph-note" id="recNote">Draft: add rankings, analyst quotes and highlight stories to the <code>RECOGNITION</code> data in the page script. Placeholders show until then. Use only published sources you can link to.</div>
+  </div>
+  <div class="ranks" id="ranksBand">
+    <div class="wrap ranks-inner">
+      <div class="ranks-list" id="ranks"></div>
+      <a class="btn ranks-btn" id="ranksMore" href="#recognition">More rankings</a>
     </div>
   </div>
 </section>
@@ -1038,6 +1093,20 @@ footer address{font-style:normal;line-height:1.6}
   var STUDENTS = [
     // {name:"Full name", cohort:"Fall 2026", background:"Previously: software engineer", linkedin:"https://www.linkedin.com/in/username"}
   ];
+  // ---------- Recognition data ----------
+  // Fill with published, linkable sources only. Empty lists render placeholders.
+  var RECOGNITION = {
+    rankings: [
+      // {headline:"#N in Category", source:"Publisher, Year", url:"https://..."}
+    ],
+    moreUrl: "",
+    quotes: [
+      // {quote:"What the analyst or publication said.", name:"Analyst name", org:"Firm or publication", url:"https://..."}
+    ],
+    highlights: [
+      // {title:"Short title", text:"One sentence.", url:"https://...", image:"https://..."}
+    ]
+  };
   var careers = [
     {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
     {key:"it",label:"IT departments",roles:["CIO","VP of IT operations","Systems architect","Internal requirements analyst","Development team leader"]},
@@ -1245,6 +1314,25 @@ footer address{font-style:normal;line-height:1.6}
   } else {
     spots.innerHTML=[1,2,3].map(function(){return '<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span><span class="todo">Story needed</span></span></div>'}).join("");
   }
+
+  // ---------- Recognition ----------
+  var R=RECOGNITION, anyRec=R.rankings.length||R.quotes.length||R.highlights.length;
+  if(anyRec) document.getElementById("recNote").hidden=true;
+  var hls=R.highlights.length?R.highlights:[{title:"Ranking highlight",text:"A headline ranking or award for the program.",ph:1},{title:"Diverse community",text:"A story about MSIS students and their backgrounds.",ph:1},{title:"Leader in innovation",text:"A Courant or Stern research or industry highlight.",ph:1}];
+  document.getElementById("hlTiles").innerHTML=hls.slice(0,3).map(function(h){
+    var tag=h.url?'a href="'+esc(h.url)+'"':'div';
+    var art='<div class="art"'+(h.image?' style="background-image:url(\''+esc(h.image)+'\')"':'')+'></div>';
+    return '<'+tag+' class="hl">'+art+'<div class="cap"><h3>'+esc(h.title)+'</h3><p>'+esc(h.text)+'</p>'+(h.ph?'<span class="todo">Story needed</span>':'')+'</div></'+(h.url?'a':'div')+'>';
+  }).join("");
+  var qs=R.quotes.length?R.quotes:[1,2,3].map(function(){return {quote:"A short quote from an industry analyst or publication about the program.",name:"Analyst name",org:"Firm or publication",ph:1}});
+  document.getElementById("quotes").innerHTML=qs.map(function(q){
+    return '<figure class="qcard'+(q.ph?' ph':'')+'"><blockquote>'+esc(q.quote)+'</blockquote><figcaption><b>'+esc(q.name)+'</b>'+esc(q.org)+(q.url?' &middot; <a href="'+esc(q.url)+'">Read</a>':'')+(q.ph?'<br><span class="todo" style="margin-top:8px">Quote needed</span>':'')+'</figcaption></figure>';
+  }).join("");
+  var rk=R.rankings.length?R.rankings:[{headline:"#N in Category",source:"Ranking publisher",ph:1},{headline:"#N in Category",source:"Ranking publisher",ph:1}];
+  document.getElementById("ranks").innerHTML=rk.map(function(r){
+    return '<div class="rank"><h3>'+esc(r.headline)+'</h3><p>'+(r.url?'<a href="'+esc(r.url)+'">'+esc(r.source)+'</a>':esc(r.source))+'</p>'+(r.ph?'<span class="todo">Ranking needed</span>':'')+'</div>';
+  }).join("");
+  var rm=document.getElementById("ranksMore"); if(R.moreUrl) rm.href=R.moreUrl; else rm.hidden=true;
 
   // ---------- Faculty ----------
   var fl=document.getElementById("facultyList");
