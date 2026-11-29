@@ -15,8 +15,7 @@
         {label:"Why Now", href:M+"#why"},
         {label:"Requirements", href:M+"#requirements"},
         {label:"Courses", href:M+"#curriculum"},
-        {label:"ITP Capstone", id:"itp", open:page==="itp", sub:[
-          {label:"Capstone at a glance", href:M+"#itp"},
+        {label:"ITP Capstone", href:M+"#itp", id:"itp", open:page==="itp", sub:[
           {label:"ITP course page", href:"itp.html", here:page==="itp"},
           {label:"Experience", href:I+"#experience"},
           {label:"Career pathway", href:I+"#career"},
@@ -29,9 +28,8 @@
       {title:"People", items:[
         {label:"Alumni", href:M+"#careers"},
         {label:"Recognition", href:M+"#recognition"},
-        {label:"Current Students", id:"cur", open:page==="students", sub:[
+        {label:"Current Students", href:M+"#students", id:"cur", open:page==="students", sub:[
           {label:"Student profiles", href:"students.html", here:page==="students"},
-          {label:"Students & resources", href:M+"#students"},
           {label:"MSIS Requirements", href:DEPT+"requirements-for-masters-in-information-systems/"},
           {label:"Student Advisement", href:DEPT+"student-advisement/"},
           {label:"Registration", href:DEPT+"registration-information-for-masters-students/"},
@@ -49,15 +47,21 @@
     var out=groups.map(function(g){
       return '<h4>'+h(g.title)+'</h4><ul>'+g.items.map(function(it){
         if(!it.sub) return '<li><a href="'+it.href+'">'+h(it.label)+'</a></li>';
-        return '<li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="'+!!it.open+'" aria-controls="sub-'+it.id+'">'+h(it.label)+chev+'</button>'+
+        // Label goes to the section; the arrow only opens/closes the sub-menu
+        return '<li class="has-sub"><div class="sub-head'+(it.open?' open':'')+'"><a class="sub-link" href="'+it.href+'">'+h(it.label)+'</a>'+
+          '<button class="sub-toggle" type="button" aria-expanded="'+!!it.open+'" aria-controls="sub-'+it.id+'" aria-label="Show '+h(it.label)+' links">'+chev+'</button></div>'+
           '<ul class="sub" id="sub-'+it.id+'"'+(it.open?'':' hidden')+'>'+it.sub.map(function(s){
             return '<li><a href="'+s.href+'"'+(s.here?' class="active" aria-current="page"':'')+'>'+h(s.label)+'</a></li>';
           }).join("")+'</ul></li>';
       }).join("")+'</ul>';
     }).join("");
     side.innerHTML=out+'<a class="side-apply" href="'+M+'#apply">Apply for Fall 2027</a>';
+    var setOpen=function(b,o){b.setAttribute("aria-expanded",o);b.parentNode.classList.toggle("open",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o};
     side.querySelectorAll(".sub-toggle").forEach(function(b){
-      b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o});
+      b.addEventListener("click",function(){setOpen(b,b.getAttribute("aria-expanded")!=="true")});
+    });
+    side.querySelectorAll(".sub-link").forEach(function(a){
+      a.addEventListener("click",function(){setOpen(a.parentNode.querySelector(".sub-toggle"),true)});
     });
   }
 
