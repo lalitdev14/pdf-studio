@@ -311,11 +311,15 @@ p{margin:0}
 .spots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .spot{border:1px solid var(--line);background:var(--card);padding:22px;display:grid;gap:12px;align-content:start}
 .spot .who{display:flex;gap:14px;align-items:center}
-.spot .av{width:56px;height:56px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 1.1rem var(--display);flex:none}
+.spot .av{width:80px;height:80px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 1.1rem var(--display);flex:none}
 .spot .who b{display:block}
 .spot .who span{font-size:.9rem;color:var(--muted)}
 .spot p{color:var(--muted);font-style:italic}
 .spot.ph{border-style:dashed}
+.spot .li{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.85rem;font-weight:700;color:#0a66c2;text-decoration:none}
+.spot .li:hover{text-decoration:underline}
+:root[data-theme="dark"] .spot .li{color:#70b5f9}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .spot .li{color:#70b5f9}}
 .roles-block{margin-top:48px}
 @media (max-width:860px){.spots{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 14px}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 

@@ -35,7 +35,9 @@ var ALUMNI = {
     {value:"", label:"of alumni working in New York City"}
   ],
   spotlights: [
-    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:"assets/images/alumni/full-name.jpg"}
+    // Fields: name, year (graduation), title, company, quote, photo, linkedin. Only name is required.
+    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:"assets/images/alumni/full-name.jpg", linkedin:"https://www.linkedin.com/in/username"}
+    {name:"Nishant Kumar", year:"2016", photo:"assets/images/alumni/nishant-kumar.jpg", linkedin:"https://www.linkedin.com/in/nishantlinkedin/"}
   ]
 };
 var trends = [

@@ -172,7 +172,10 @@
   if(ALUMNI.spotlights.length){
     spots.innerHTML=ALUMNI.spotlights.map(function(a){
       var ini=a.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
-      return '<div class="spot"><div class="who">'+avatar(a.photo,a.name,ini)+'<div><b>'+esc(a.name)+', MSIS &rsquo;'+esc(String(a.year).slice(-2))+'</b><span>'+esc(a.title)+', '+esc(a.company)+'</span></div></div><p>&ldquo;'+esc(a.quote)+'&rdquo;</p></div>';
+      var role=[a.title,a.company].filter(Boolean).join(", ");
+      var okLi=/^https:\/\/(www\.)?linkedin\.com\//.test(a.linkedin||"");
+      return '<div class="spot"><div class="who">'+avatar(a.photo,a.name,ini)+'<div><b>'+esc(a.name)+(a.year?', MSIS &rsquo;'+esc(String(a.year).slice(-2)):'')+'</b>'+(role?'<span>'+esc(role)+'</span>':'')+
+        (okLi?'<a class="li" href="'+esc(a.linkedin)+'" target="_blank" rel="noopener">'+liIcon+'LinkedIn profile</a>':'')+'</div></div>'+(a.quote?'<p>&ldquo;'+esc(a.quote)+'&rdquo;</p>':'')+'</div>';
     }).join("");
   } else {
     spots.innerHTML=[1,2,3].map(function(){return '<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span><span class="todo">Story needed</span></span></div>'}).join("");
