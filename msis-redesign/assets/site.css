@@ -71,7 +71,7 @@ p{margin:0}
 .clogo .mark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(.72rem,1.2vw,.92rem);letter-spacing:.01em}
 .clogo .mark i{width:1px;height:1.2em;background:rgba(255,255,255,.75)}
 .clogo .mark span:last-child{font-weight:400}
-.clogo svg{height:clamp(28px,3.6vw,40px);width:auto;flex:none}
+.clogo svg{height:clamp(34px,4.2vw,48px);width:auto;flex:none;margin-block:-4px}
 .clogo .cs{font-weight:700;font-size:clamp(1.05rem,2.6vw,1.75rem);letter-spacing:.01em;line-height:1;white-space:nowrap}
 .cnav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 4px rgba(0,0,0,.06)}
 .cnav .wrap{display:flex;justify-content:center;align-items:center;gap:8px}
