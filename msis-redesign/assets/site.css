@@ -252,6 +252,15 @@ p{margin:0}
 .partners{display:flex;gap:8px;flex-wrap:wrap}
 .partners span{font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--red-soft);color:var(--red)}
 @media (max-width:860px){.itp{grid-template-columns:1fr}}
+/* Full-bleed ITP band: the box fills the section edge to edge */
+.itp-band{background:var(--card);border-block:1px solid var(--line)}
+.itp-band .itp{border:0;border-radius:0;min-height:clamp(520px,62vh,680px);background:var(--card)}
+.itp-band .itp .left{align-content:center;gap:20px;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px)}
+.itp-band .itp .right{gap:18px;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px)}
+.itp-band .itp h2{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.itp-band .itp-steps{gap:18px}
+.itp-band .itp-steps li{font-size:1.05rem}
+.itp-band .itp .right h3{font-size:1.35rem}
 
 /* ---------- Careers ---------- */
 .careers{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
