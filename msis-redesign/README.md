@@ -1,7 +1,7 @@
 # NYU Courant MSIS + ITP page redesign
 
 Static pages. No framework, no build step: open `index.html` in a browser.
-The only external resource is Google Fonts (Open Sans, IBM Plex Mono).
+The only external resource is Google Fonts (Open Sans).
 
 ```
 msis-redesign/
