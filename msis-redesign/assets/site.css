@@ -424,9 +424,10 @@ p{margin:0}
 .co-grid li:nth-child(3n+2) i{background:var(--stern-soft);color:var(--nyu)}
 .co-grid li span{overflow-wrap:anywhere}
 .co-more{margin-top:16px;background:none;cursor:pointer}
-.stu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.stu{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:16px;border:1px solid var(--line);background:var(--card)}
-.stu .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font:600 1rem var(--display)}
+.stu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.stu{display:grid;grid-template-columns:96px 1fr;gap:18px;align-items:center;padding:20px;border:1px solid var(--line);background:var(--card)}
+.stu .av{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:var(--red-soft);color:var(--red);font:600 1.5rem var(--display)}
+@media (max-width:480px){.stu{grid-template-columns:80px 1fr}.stu .av{width:80px;height:80px}}
 img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 .phero.has-photo{background-size:cover;background-position:center}
 .phero.has-photo canvas{display:none}
