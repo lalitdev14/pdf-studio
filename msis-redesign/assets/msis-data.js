@@ -62,6 +62,7 @@ var INTERNSHIPS = ["Amazon", "Amtrak", "Apple Inc.", "Archemy", "Audible Inc.", 
 //        Leave it out to show the student's initials instead.
 // linkedin: full public profile URL starting with https://www.linkedin.com/in/
 var STUDENTS = [
+  {name:"Lalit Dev Jakher", background:"Previously: Product Consultant", linkedin:"https://www.linkedin.com/in/lalit-dev-jakher-95b207155/"},
   // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:"assets/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
 ];
 // ---------- Recognition data ----------
