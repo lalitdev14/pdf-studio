@@ -1,5 +1,66 @@
 /* Shared behaviour for MSIS and ITP pages: hero art, mobile menu, section highlighting. */
 (function(){
+  // ---------- Side menu: one definition shared by every page ----------
+  // <aside class="side" id="sideMenu" data-page="msis|itp|students"> is filled from here.
+  var side=document.getElementById("sideMenu");
+  if(side){
+    var page=side.dataset.page||"msis";
+    var M=page==="msis"?"":"index.html";          // prefix for MSIS page anchors
+    var I=page==="itp"?"":"itp.html";             // prefix for ITP page anchors
+    var DEPT="https://cs.nyu.edu/dynamic/masters/current-overview/";
+    var chev='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    var groups=[
+      {title:"MSIS program", items:[
+        {label:"Overview", href:M+"#overview"},
+        {label:"Why Now", href:M+"#why"},
+        {label:"Requirements", href:M+"#requirements"},
+        {label:"Courses", href:M+"#curriculum"},
+        {label:"ITP Capstone", id:"itp", open:page==="itp", sub:[
+          {label:"Capstone at a glance", href:M+"#itp"},
+          {label:"ITP course page", href:"itp.html", here:page==="itp"},
+          {label:"Experience", href:I+"#experience"},
+          {label:"Career pathway", href:I+"#career"},
+          {label:"Approach", href:I+"#approach"},
+          {label:"What you practice", href:I+"#practice"},
+          {label:"Course details", href:I+"#details"},
+          {label:"ITP requirements", href:I+"#requirements"}
+        ]}
+      ]},
+      {title:"People", items:[
+        {label:"Alumni", href:M+"#careers"},
+        {label:"Recognition", href:M+"#recognition"},
+        {label:"Current Students", id:"cur", open:page==="students", sub:[
+          {label:"Student profiles", href:"students.html", here:page==="students"},
+          {label:"Students & resources", href:M+"#students"},
+          {label:"MSIS Requirements", href:DEPT+"requirements-for-masters-in-information-systems/"},
+          {label:"Student Advisement", href:DEPT+"student-advisement/"},
+          {label:"Registration", href:DEPT+"registration-information-for-masters-students/"},
+          {label:"Internships", href:DEPT+"ms-internships/"},
+          {label:"Research", href:DEPT+"research-opportunities/"},
+          {label:"Academic Integrity Policy", href:DEPT+"policy-rules/"},
+          {label:"Forms", href:DEPT+"forms/"},
+          {label:"FAQ", href:DEPT+"faqs-for-current-masters-students/"}
+        ]},
+        {label:"Faculty", href:M+"#faculty"},
+        {label:"Advisor", href:M+"#advisor"}
+      ]}
+    ];
+    var h=function(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")};
+    var out=groups.map(function(g){
+      return '<h4>'+h(g.title)+'</h4><ul>'+g.items.map(function(it){
+        if(!it.sub) return '<li><a href="'+it.href+'">'+h(it.label)+'</a></li>';
+        return '<li class="has-sub"><button class="sub-toggle" type="button" aria-expanded="'+!!it.open+'" aria-controls="sub-'+it.id+'">'+h(it.label)+chev+'</button>'+
+          '<ul class="sub" id="sub-'+it.id+'"'+(it.open?'':' hidden')+'>'+it.sub.map(function(s){
+            return '<li><a href="'+s.href+'"'+(s.here?' class="active" aria-current="page"':'')+'>'+h(s.label)+'</a></li>';
+          }).join("")+'</ul></li>';
+      }).join("")+'</ul>';
+    }).join("");
+    side.innerHTML=out+'<a class="side-apply" href="'+M+'#apply">Apply for Fall 2027</a>';
+    side.querySelectorAll(".sub-toggle").forEach(function(b){
+      b.addEventListener("click",function(){var o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);document.getElementById(b.getAttribute("aria-controls")).hidden=!o});
+    });
+  }
+
   // ---------- Hero photo (data-hero="assets/images/hero/file.jpg"), else skyline art ----------
   var hero=document.querySelector(".phero[data-hero]");
   if(hero&&hero.dataset.hero){
@@ -38,7 +99,7 @@
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
-        if(en.isIntersecting){links.forEach(function(l){l.classList.toggle("active",l.getAttribute("href")==="#"+en.target.id)})}
+        if(en.isIntersecting){links.forEach(function(l){if(l.getAttribute("aria-current")!=="page")l.classList.toggle("active",l.getAttribute("href")==="#"+en.target.id)})}
       });
     },{rootMargin:"-45% 0px -50% 0px"});
     links.forEach(function(l){var s=document.querySelector(l.getAttribute("href"));if(s)io.observe(s)});

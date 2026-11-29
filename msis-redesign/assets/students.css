@@ -19,6 +19,3 @@
 @media (hover:none){.sp-over{transform:none;background:linear-gradient(transparent,rgba(0,0,0,.6))}}
 @media (max-width:1100px){.sp-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:700px){.sp-grid{grid-template-columns:repeat(2,1fr);gap:16px}.sp-main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}}
-.side .side-title{font:700 .95rem/1.2 var(--chrome);text-transform:uppercase;color:var(--fg);letter-spacing:.01em;margin:0 0 10px;padding:0 12px}
-.side ul.plain a{font-weight:400;font-size:.9rem;border-left:0;border-bottom:1px solid var(--line);padding:10px 12px}
-.side ul.plain a.here{color:var(--red);font-weight:700;background:none}

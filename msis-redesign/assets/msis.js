@@ -23,10 +23,6 @@
     });
   });
 
-  // ---------- Side menu: expandable Current Students ----------
-  var ct=document.getElementById("curToggle"), cs=document.getElementById("curSub");
-  ct.addEventListener("click",function(){var open=ct.getAttribute("aria-expanded")!=="true";ct.setAttribute("aria-expanded",open);cs.hidden=!open});
-
   // ---------- Curriculum explorer ----------
   var state={school:"all",topic:"All",q:""};
   var topics=["All"].concat(courses.map(function(c){return c.topic}).filter(function(t,i,a){return a.indexOf(t)===i}));

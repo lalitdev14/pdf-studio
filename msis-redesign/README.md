@@ -24,6 +24,13 @@ msis-redesign/
 - `index.html`: `site.css`, then at the end of `<body>`: `msis-data.js`, `site.js`, `msis.js`
 - `itp.html`: `site.css`, `itp.css`, then at the end of `<body>`: `site.js`, `itp.js`
 
+## Side menu
+
+The left menu is defined once in `assets/site.js` (the `groups` list) and
+built into `<aside id="sideMenu" data-page="msis|itp|students">` on every
+page, so it stays identical everywhere. `data-page` decides which group opens
+and which link is marked as the current page. Edit the menu only there.
+
 ## Updating content
 
 Most text is plain HTML in the two pages; each section starts with a comment
