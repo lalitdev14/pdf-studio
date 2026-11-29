@@ -74,13 +74,13 @@ p{margin:0}
 
 /* ---------- Courant header (kept as on the current site) ---------- */
 .cbar{background:#a6252a;color:#fff}
-.cbar .wrap{display:flex;justify-content:center;padding-block:18px}
+.cbar .wrap{display:flex;justify-content:center;padding-block:6px}
 .clogo{display:flex;align-items:center;gap:clamp(10px,2vw,22px);color:#fff;text-decoration:none;font-family:var(--chrome)}
-.clogo .mark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(.8rem,1.6vw,1.15rem);letter-spacing:.01em}
+.clogo .mark{display:flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(.72rem,1.2vw,.92rem);letter-spacing:.01em}
 .clogo .mark i{width:1px;height:1.2em;background:rgba(255,255,255,.75)}
 .clogo .mark span:last-child{font-weight:400}
-.clogo svg{height:clamp(44px,7vw,74px);width:auto;flex:none}
-.clogo .cs{font-weight:700;font-size:clamp(1.25rem,4.4vw,2.9rem);letter-spacing:.01em;line-height:1;white-space:nowrap}
+.clogo svg{height:clamp(28px,3.6vw,40px);width:auto;flex:none}
+.clogo .cs{font-weight:700;font-size:clamp(1.05rem,2.6vw,1.75rem);letter-spacing:.01em;line-height:1;white-space:nowrap}
 .cnav{background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 2px 4px rgba(0,0,0,.06)}
 .cnav .wrap{display:flex;justify-content:center;align-items:center;gap:8px}
 .cnav ul{display:flex;flex-wrap:wrap;justify-content:center;list-style:none;margin:0;padding:0}
@@ -122,7 +122,7 @@ p{margin:0}
 /* ---------- Photo hero with overlay box ---------- */
 .phero{position:relative;overflow:hidden;background:#3a1420;min-height:clamp(340px,42vw,500px);display:flex;align-items:flex-end}
 .phero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.phero .wrap{position:relative;width:100%;display:flex;justify-content:flex-end;padding-block:clamp(28px,5vw,56px)}
+.phero .wrap{position:relative;width:100%;display:flex;justify-content:flex-start;padding-block:clamp(28px,5vw,56px)}
 .pbox{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(3px);padding:clamp(20px,3vw,30px) clamp(20px,3vw,34px);max-width:760px;width:100%}
 .pbox h2{font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--fg)}
 .pbox p{margin-top:12px;font-size:clamp(1rem,1.6vw,1.15rem);color:var(--fg)}
@@ -302,6 +302,52 @@ p{margin:0}
 .tips span{padding:8px 14px;border:1px solid #f19a9d;color:#fff;font-weight:600;font-size:.92rem}
 @media (max-width:860px){.byos{grid-template-columns:1fr}.byos > div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.byos > div:first-child{border-top:0}}
 
+/* ---------- Side menu layout ---------- */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.content{min-width:0}
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding-block:32px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:20px}
+.side h4{font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.side h4:not(:first-child){margin-top:28px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.side a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:.95rem;padding:8px 12px;border-left:3px solid transparent}
+.side a:hover{color:var(--red);background:var(--band)}
+.side a.active{color:var(--red);border-left-color:var(--red);background:var(--red-soft)}
+.side .side-apply{margin-top:28px;display:block;text-align:center;background:var(--red);color:var(--bg);border:0;border-radius:999px;padding:12px}
+.side .side-apply:hover{background:var(--red-ink);color:var(--bg)}
+.side .other{margin-top:24px;font-size:.85rem;color:var(--muted)}
+.side .other a{display:inline;padding:0;border:0;font-weight:600;font-size:.85rem;color:var(--red)}
+.side .other a:hover{background:none;text-decoration:underline}
+@media (min-width:1024px){.ptabs{display:none}}
+@media (max-width:1023px){.layout{display:block}.side{display:none}}
+
+/* ---------- Students, faculty, advisor ---------- */
+.links-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lcard{display:grid;gap:6px;align-content:start;padding:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--fg);transition:border-color .2s}
+.lcard:hover{border-color:var(--red)}
+.lcard b{font-size:1.02rem;display:flex;justify-content:space-between;gap:8px}
+.lcard b::after{content:"\2192";color:var(--red)}
+.lcard span{color:var(--muted);font-size:.92rem}
+.group-label{font:700 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
+.group-label:first-of-type{margin-top:0}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.person{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:20px;border:1px solid var(--line);background:var(--card)}
+.person .av{width:64px;height:64px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 1.2rem var(--display)}
+.person h3{font-size:1.05rem}
+.person p{color:var(--muted);font-size:.92rem;margin-top:4px}
+.person .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.person .tags a,.person .tags span{font-size:.8rem;padding:4px 9px;border-radius:999px;background:var(--band);color:var(--fg);text-decoration:none}
+.person .tags a{color:var(--red)}
+.person.ph{border-style:dashed}
+.advisor{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.adv-card{padding:28px;border:1px solid var(--line);background:var(--card);display:grid;gap:14px}
+.adv-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0}
+.adv-card dt{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.adv-card dd{margin:0}
+.topics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.topics li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
+.topics li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--red);transform:rotate(45deg)}
+@media (max-width:860px){.advisor{grid-template-columns:1fr}}
+
 /* ---------- FAQ ---------- */
 .faq{display:grid;gap:10px;max-width:860px}
 .faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -369,6 +415,27 @@ footer address{font-style:normal;line-height:1.6}
   <div class="wrap">Applications for the Fall 2027 semester are still open. <a href="#apply">Apply now &rarr;</a></div>
 </div>
 
+<div class="layout">
+<aside class="side" aria-label="MSIS menu">
+  <h4>MSIS program</h4>
+  <ul id="sideNav">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#why">Why Now</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#curriculum">Courses</a></li>
+    <li><a href="#itp">ITP Capstone</a></li>
+  </ul>
+  <h4>People</h4>
+  <ul id="sideNav2">
+    <li><a href="#careers">Alumni</a></li>
+    <li><a href="#students">Current Students</a></li>
+    <li><a href="#faculty">Faculty</a></li>
+    <li><a href="#advisor">Advisor</a></li>
+  </ul>
+  <a class="side-apply" href="#apply">Apply for Fall 2027</a>
+  <p class="other">Other programs: <a href="https://cs.nyu.edu/">MSCS</a> &middot; <a href="https://cs.nyu.edu/">MS-DS</a></p>
+</aside>
+<div class="content">
 <section class="prog">
   <div class="wrap">
     <div class="crumbs"><a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
@@ -379,14 +446,16 @@ footer address{font-style:normal;line-height:1.6}
 <nav class="ptabs" aria-label="MSIS sections">
   <div class="wrap">
     <ul id="subnav">
-      <li><a href="#overview">What Is MSIS?</a></li>
+      <li><a href="#overview">Overview</a></li>
       <li><a href="#why">Why Now</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#curriculum">Courses</a></li>
       <li><a href="#itp">ITP Capstone</a></li>
-      <li><a href="#careers">Career Outcomes</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#apply">Admissions</a></li>
+      <li><a href="#careers">Alumni</a></li>
+      <li><a href="#students">Current Students</a></li>
+      <li><a href="#faculty">Faculty</a></li>
+      <li><a href="#advisor">Advisor</a></li>
+      <li><a href="#apply">Apply</a></li>
     </ul>
   </div>
 </nav>
@@ -615,8 +684,78 @@ footer address{font-style:normal;line-height:1.6}
   </div>
 </section>
 
+<!-- CURRENT STUDENTS -->
+<section class="section tint" id="students">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Current students</p>
+      <h2>Resources for MSIS students</h2>
+      <p class="lede">Everything you need once you are in the program, from degree rules to registration.</p>
+    </div>
+    <p class="group-label">Incoming students</p>
+    <div class="links-grid">
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Checklist</b><span>Steps to complete before your first semester.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Orientation</b><span>Program orientation for new master's students.</span></a>
+    </div>
+    <p class="group-label">Current students</p>
+    <div class="links-grid">
+      <a class="lcard" href="https://cs.nyu.edu/"><b>MSIS requirements</b><span>Degree rules and course planning.</span></a>
+      <a class="lcard" href="#advisor"><b>Student advisement</b><span>Meet with your advisor about your plan of study.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Registration</b><span>How and when to register for Courant and Stern courses.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Internships</b><span>Internship rules for master's students.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Research</b><span>Research opportunities in the department.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Academic integrity policy</b><span>Department and university policies.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Forms</b><span>Department forms for master's students.</span></a>
+      <a class="lcard" href="#faq"><b>FAQ</b><span>Common questions about the MSIS program.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section class="section" id="faculty">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Faculty</p>
+      <h2>Who teaches in the MSIS</h2>
+      <p class="lede">MSIS students learn from Courant computer science faculty and NYU Stern business faculty.</p>
+    </div>
+    <div class="people" id="facultyList"></div>
+    <div class="ph-note" id="facultyNote">Draft: add faculty names, titles and courses to the <code>FACULTY</code> data in the page script.</div>
+  </div>
+</section>
+
+<!-- ADVISOR -->
+<section class="section tint" id="advisor">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Advising</p>
+      <h2>Your MSIS advisor</h2>
+      <p class="lede">The program's academic leadership helps you plan your courses across Courant and Stern.</p>
+    </div>
+    <div class="advisor">
+      <div class="adv-card">
+        <div class="person" style="border:0;padding:0;background:none"><div class="av">JF</div><div><h3>Dr. Jean-Claude Franchitti</h3><p>Associate Director of Graduate Studies for the CS MSIS program</p></div></div>
+        <dl>
+          <dt>Department</dt><dd>Computer Science, Warren Weaver Hall, Room 305, 251 Mercer Street, New York, NY 10012</dd>
+          <dt>Email</dt><dd><span class="todo">Contact needed</span></dd>
+          <dt>Office hours</dt><dd><span class="todo">Hours needed</span></dd>
+        </dl>
+      </div>
+      <div>
+        <p class="group-label" style="margin-top:0">Talk to your advisor about</p>
+        <ul class="topics">
+          <li><span>Planning your 13 courses across Stern and Courant</span></li>
+          <li><span>Registration and course selection each semester</span></li>
+          <li><span>The Information Technology Projects capstone</span></li>
+          <li><span>Keeping good academic standing (GPA of 3.0 or higher)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
-<section class="section tint" id="faq">
+<section class="section" id="faq">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Good to know</p>
@@ -646,6 +785,8 @@ footer address{font-style:normal;line-height:1.6}
 </section>
 
 </main>
+</div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -718,6 +859,11 @@ footer address{font-style:normal;line-height:1.6}
     {area:"Health & bio",items:["Healthcare puts voice AI to the test","Pharma's path to self-driving labs","The unbundling of employer health plans"],rel:[["CSCI-GA.2590","Natural Language Processing"],["TECH-GB.2348","Dealing with Data"],["COR1-GB.1305","Statistics & Data Analysis"]]},
     {area:"Industrial & national infrastructure",items:["Data centers become grid assets","Sovereign AI creates regional AI ecosystems","The commercial space race enters a new era","Defense AI startups mobilize for mass production"],rel:[["CSCI-GA.2262","Data Communications and Networks"],["CSCI-GA.2250","Operating Systems"],["CSCI-GA.2433","Database Systems"]]},
     {area:"Physical AI & robotics",items:["AI learns how the physical world works","Robots learn to work together"],rel:[["CSCI-GA.1170","Fundamental Algorithms"],["TECH-GB.3336","Data Science and AI for Business"],["COR1-GB.2314","Operations Management"]]}
+  ];
+  // ---------- Faculty data ----------
+  // Add verified faculty here. Empty fields render as placeholders.
+  var FACULTY = [
+    {name:"Dr. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS MSIS program", school:"Courant", courses:[["CSCI-GA.3812 Information Technology Projects", ITP_URL]]}
   ];
   var careers = [
     {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
@@ -868,8 +1014,20 @@ footer address{font-style:normal;line-height:1.6}
     spots.innerHTML=[1,2,3].map(function(){return '<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span><span class="todo">Story needed</span></span></div>'}).join("");
   }
 
+  // ---------- Faculty ----------
+  var fl=document.getElementById("facultyList");
+  var fac=FACULTY.map(function(f){
+    var ini=f.name.replace(/^Dr\.\s*/,"").split(" ").map(function(w){return w[0]}).join("").slice(0,2);
+    var tags='<span>'+esc(f.school)+'</span>'+(f.courses||[]).map(function(c){return '<a href="'+c[1]+'">'+esc(c[0])+'</a>'}).join("");
+    return '<div class="person"><div class="av">'+ini+'</div><div><h3>'+esc(f.name)+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
+  });
+  ["Courant","Stern","Courant"].slice(0,Math.max(0,4-FACULTY.length)).forEach(function(sch){
+    fac.push('<div class="person ph"><div class="av">?</div><div><h3>Faculty name</h3><p>Title</p><div class="tags"><span>'+sch+'</span><span class="todo">Profile needed</span></div></div></div>');
+  });
+  fl.innerHTML=fac.join("");
+
   // ---------- Highlight current section in sub-nav ----------
-  var links=[].slice.call(document.querySelectorAll("#subnav a"));
+  var links=[].slice.call(document.querySelectorAll("#subnav a, .side ul a"));
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
