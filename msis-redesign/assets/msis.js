@@ -205,7 +205,7 @@
   var fac=FACULTY.map(function(f){
     var ini=f.name.replace(/^(Dr|Prof)\.\s*/,"").split(" ").map(function(w){return w[0]}).join("").slice(0,2);
     var tags='<span>'+esc(f.school)+'</span>'+(f.courses||[]).map(function(c){return '<a href="'+c[1]+'">'+esc(c[0])+'</a>'}).join("");
-    return '<div class="person">'+avatar(f.photo,f.name,ini)+'<div><h3>'+esc(f.name)+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
+    return '<div class="person">'+avatar(f.photo,f.name,ini)+'<div><h3>'+esc(f.name).replace(/-/g,'\u2011')+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
   });
   ["Courant","Stern","Courant"].slice(0,Math.max(0,4-FACULTY.length)).forEach(function(sch){
     fac.push('<div class="person ph"><div class="av">?</div><div><h3>Faculty name</h3><p>Title</p><div class="tags"><span>'+sch+'</span><span class="todo">Profile needed</span></div></div></div>');

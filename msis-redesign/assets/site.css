@@ -371,12 +371,13 @@ p{margin:0}
 .lcard span{color:var(--muted);font-size:.92rem}
 .group-label{font:700 .75rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:32px 0 12px}
 .group-label:first-of-type{margin-top:0}
-.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
-.person{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:20px;border:1px solid var(--line);background:var(--card)}
-.person .av{width:64px;height:64px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 1.2rem var(--display)}
-.person h3{font-size:1.05rem}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px;justify-content:start}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:22px;border:1px solid var(--line);background:var(--card)}
+.person .av{width:160px;height:160px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 2.2rem var(--display);flex:none}
+.person > div:not(.av){display:grid;justify-items:center}
+.person h3{font-size:1.08rem}
 .person p{color:var(--muted);font-size:.92rem;margin-top:4px}
-.person .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.person .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
 .person .tags a,.person .tags span{font-size:.8rem;padding:4px 9px;border-radius:999px;background:var(--band);color:var(--fg);text-decoration:none}
 .person .tags a{color:var(--red)}
 .person.ph{border-style:dashed}
@@ -513,4 +514,4 @@ footer address{font-style:normal;line-height:1.6}
 /* ---------- Design-concept notice (demo builds only) ---------- */
 .concept{background:#1d1824;color:#fff;font:600 .9rem/1.4 var(--body);text-align:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
-@media (max-width:520px){.stu-grid,.spots{justify-content:center}}
+@media (max-width:520px){.stu-grid,.spots,.people{justify-content:center}}
