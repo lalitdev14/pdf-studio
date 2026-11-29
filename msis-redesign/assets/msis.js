@@ -59,22 +59,40 @@
   }
   render();
 
-  // ---------- Requirements split bar ----------
+  // ---------- Requirements split bar: how the courses add up (no course lists; those live in the explorer) ----------
   var detail=document.getElementById("reqDetail");
+  var BREAKDOWN={
+    all:{title:"How the 13 courses add up", intro:"39 credits in total, 3 credits per course unless noted.", rows:[
+      ["5","Stern School of Business","Business core and technology courses"],
+      ["5","Courant Computer Science","Algorithms, core systems and CS electives"],
+      ["1","Innovative Technology Projects","The required CSCI-GA.3812 capstone"],
+      ["2","Electives","From either CS or Stern. At most 21 credits can be taken at Stern."]]},
+    stern:{title:"Stern School of Business", intro:"5 of the 13 courses.", rows:[
+      ["2","General business core courses","6 credits"],
+      ["3","Technology courses","9 credits from Stern's technology (TECH-GB) courses"]]},
+    courant:{title:"Courant Computer Science", intro:"5 of the 13 courses.", rows:[
+      ["1","Fundamental Algorithms","CSCI-GA.1170, required"],
+      ["2","Core systems courses","Two of: Data Communications and Networks, Operating Systems, Database Systems"],
+      ["2","CS electives","Computing in Finance (MATH-GA.2041) can count as one"]]}
+  };
+  function showBreakdown(side){
+    var d=BREAKDOWN[side];
+    var html='<h3>'+d.title+'</h3><p class="req-intro">'+d.intro+'</p><ul class="req-rows">'+
+      d.rows.map(function(r){return '<li><b>'+r[0]+'</b><span><strong>'+esc(r[1])+'</strong><small>'+esc(r[2])+'</small></span></li>'}).join("")+'</ul>';
+    if(side==="all") html+='<p class="req-foot">Select Stern or Courant above to see how its 5 courses break down.</p>';
+    else html+='<p class="req-foot"><a href="#curriculum" data-jump="'+side+'">Browse '+(side==="stern"?"Stern":"Courant")+' courses in the course list &rarr;</a></p>';
+    detail.innerHTML=html;
+    var jump=detail.querySelector("[data-jump]");
+    if(jump) jump.addEventListener("click",function(){var t=document.querySelector('.seg button[data-school="'+side+'"]'); if(t) t.click();});
+  }
   document.querySelectorAll(".splitbar button").forEach(function(b){
     b.addEventListener("click",function(){
-      var side=b.dataset.side;
-      document.querySelectorAll(".splitbar button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
-      var list=courses.filter(function(c){return c.school===side});
-      var title=side==="stern"?"Stern School of Business":"Courant Computer Science";
-      detail.innerHTML='<h3>'+title+'</h3><p style="color:var(--muted);margin-top:6px">5 of the 13 courses. Courses MSIS students typically take:</p><ul>'+
-        list.map(function(c){return '<li><span style="font-family:var(--mono);font-size:.85em">'+c.code+'</span> '+esc(c.name)+'</li>'}).join("")+
-        '</ul><p style="margin-top:10px"><a href="#curriculum" data-jump="'+side+'">See all '+(side==="stern"?"Stern":"Courant")+' sample courses &rarr;</a></p>';
-      detail.querySelector("[data-jump]").addEventListener("click",function(){
-        var t=document.querySelector('.seg button[data-school="'+side+'"]'); if(t) t.click();
-      });
+      var on=b.getAttribute("aria-pressed")!=="true";
+      document.querySelectorAll(".splitbar button").forEach(function(x){x.setAttribute("aria-pressed",on&&x===b)});
+      showBreakdown(on?b.dataset.side:"all");
     });
   });
+  showBreakdown("all");
 
   // ---------- Careers tabs ----------
   var tabsEl=document.getElementById("careerTabs"), panel=document.getElementById("careerPanel");
