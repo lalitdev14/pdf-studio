@@ -137,6 +137,40 @@ p{margin:0}
 @media (max-width:640px){.photo-note{display:none}}
 .photo-note{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:12px;font-size:.72rem;color:rgba(255,255,255,.7);letter-spacing:.04em}
 
+/* ---------- Hero title + merge animation ---------- */
+.pbox .crumbs{font-size:.82rem;color:var(--muted);margin-bottom:10px}
+.pbox .crumbs a{color:var(--muted);text-decoration:none}
+.pbox .crumbs a:hover{color:var(--red);text-decoration:underline}
+.merge{display:grid;align-items:center;min-height:clamp(64px,7vw,92px)}
+.merge > *{grid-area:1/1}
+.m-title{font:300 clamp(2.2rem,5vw,3.7rem)/1.05 var(--display);letter-spacing:-.01em;color:var(--fg)}
+.m-row{display:flex;align-items:center;gap:12px;opacity:0;pointer-events:none}
+.m-pill{font:700 clamp(.95rem,1.7vw,1.2rem)/1 var(--display);padding:12px 18px;border-radius:999px;color:#fff;white-space:nowrap}
+@media (max-width:480px){.m-pill{padding:9px 12px;font-size:.85rem}.m-row{gap:8px}}
+.m-cs{background:var(--red)}
+.m-biz{background:var(--nyu)}
+:root[data-theme="dark"] .m-cs,:root[data-theme="dark"] .m-biz{color:#fff}
+.m-plus{font:300 2rem/1 var(--display);color:var(--fg)}
+.m-sub{display:flex;align-items:center;gap:12px;margin-top:10px;font:600 .82rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--red);flex-wrap:wrap}
+.m-line{height:3px;width:56px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--nyu))}
+.replay{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);color:var(--muted);font:600 .72rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;cursor:pointer}
+.replay:hover{color:var(--red);border-color:var(--red)}
+.pbox > p{margin-top:16px}
+
+.merge.play .m-row{animation:mRow 3.4s ease both}
+.merge.play .m-cs{animation:mCs 3.4s cubic-bezier(.6,0,.3,1) both}
+.merge.play .m-biz{animation:mBiz 3.4s cubic-bezier(.6,0,.3,1) both}
+.merge.play .m-plus{animation:mPlus 3.4s ease both}
+.merge.play .m-title{animation:mTitle 3.4s ease both}
+.merge.play ~ .m-sub .m-line{animation:mLine 3.4s ease both}
+@keyframes mRow{0%{opacity:0}10%,52%{opacity:1}68%,100%{opacity:0}}
+@keyframes mCs{0%{transform:translateX(-50px)}18%,34%{transform:translateX(0)}60%,100%{transform:translateX(55%) scale(.85)}}
+@keyframes mBiz{0%{transform:translateX(50px)}18%,34%{transform:translateX(0)}60%,100%{transform:translateX(-120%) scale(.85)}}
+@keyframes mPlus{0%,34%{transform:rotate(0) scale(1);opacity:1}55%,100%{transform:rotate(180deg) scale(1.6);opacity:0}}
+@keyframes mTitle{0%,56%{opacity:0;transform:scale(.94);filter:blur(8px);letter-spacing:.06em}80%,100%{opacity:1;transform:none;filter:none;letter-spacing:-.01em}}
+@keyframes mLine{0%,70%{width:0}100%{width:56px}}
+@media (prefers-reduced-motion: reduce){.merge.play .m-row{animation:none;opacity:0}.merge.play .m-title,.merge.play ~ .m-sub .m-line{animation:none}}
+
 /* ---------- Quick facts ---------- */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
 .fact{padding:26px 20px;border-left:1px solid var(--line)}
@@ -436,12 +470,6 @@ footer address{font-style:normal;line-height:1.6}
   <p class="other">Other programs: <a href="https://cs.nyu.edu/">MSCS</a> &middot; <a href="https://cs.nyu.edu/">MS-DS</a></p>
 </aside>
 <div class="content">
-<section class="prog">
-  <div class="wrap">
-    <div class="crumbs"><a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
-    <h1>Information Systems <small>Master of Science (MSIS)</small></h1>
-  </div>
-</section>
 
 <nav class="ptabs" aria-label="MSIS sections">
   <div class="wrap">
@@ -465,7 +493,18 @@ footer address{font-style:normal;line-height:1.6}
   <span class="photo-note">Placeholder art: replace with an MSIS student photo</span>
   <div class="wrap">
     <div class="pbox">
-      <h2>Where computing meets business</h2>
+      <div class="crumbs"><a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
+      <div class="merge play" id="merge">
+        <div class="m-row" aria-hidden="true">
+          <span class="m-pill m-cs">Computer Science</span>
+          <span class="m-plus">+</span>
+          <span class="m-pill m-biz">Business</span>
+        </div>
+        <h1 class="m-title">Information Systems</h1>
+      </div>
+      <div class="m-sub"><span class="m-line" aria-hidden="true"></span><span>Master of Science (MSIS)</span>
+        <button class="replay" type="button" id="replay" aria-label="Replay animation"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
+      </div>
       <p>A master's degree combining Computer Science at Courant <span class="plus">+</span> Business at <span style="white-space:nowrap">NYU Stern</span></p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#apply">Apply for Fall 2027</a>
@@ -892,6 +931,11 @@ footer address{font-style:normal;line-height:1.6}
     });
   }
   drawSky(); var rt; window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(drawSky,150)});
+
+
+  // ---------- Hero merge animation replay ----------
+  var mg=document.getElementById("merge");
+  document.getElementById("replay").addEventListener("click",function(){mg.classList.remove("play");void mg.offsetWidth;mg.classList.add("play")});
 
   // ---------- Mobile menu ----------
   var menuBtn=document.getElementById("menuBtn"), siteNav=document.getElementById("siteNav");
