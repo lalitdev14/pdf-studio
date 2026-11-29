@@ -161,7 +161,8 @@
     stuGrid.innerHTML=list.length?list.map(function(x){
       var ini=x.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
       var link=/^https:\/\/(www\.)?linkedin\.com\//.test(x.linkedin||"")?'<a class="li" href="'+esc(x.linkedin)+'" target="_blank" rel="noopener">'+liIcon+'LinkedIn profile</a>':'';
-      return '<div class="stu"><div class="av">'+esc(ini)+'</div><div><b>'+esc(x.name)+'</b><small>'+esc([x.cohort,x.background].filter(Boolean).join(" · "))+'</small>'+link+'</div></div>';
+      var av=x.photo?'<img class="av" src="'+esc(x.photo)+'" alt="Photo of '+esc(x.name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;av&quot;>'+esc(ini)+'</div>\'">':'<div class="av">'+esc(ini)+'</div>';
+      return '<div class="stu">'+av+'<div><b>'+esc(x.name)+'</b><small>'+esc([x.cohort,x.background].filter(Boolean).join(" · "))+'</small>'+link+'</div></div>';
     }).join(""):'<div class="empty" style="grid-column:1/-1">No students match your search.</div>';
   }
   renderStu();

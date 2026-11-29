@@ -38,9 +38,12 @@ Lists and interactive blocks come from `assets/msis-data.js`:
 | `INTERNSHIPS` | internship companies list                        |
 | `FACULTY`     | faculty cards                                    |
 | `ALUMNI`      | outcome figures and alumni spotlights            |
-| `STUDENTS`    | current student directory with LinkedIn links    |
+| `STUDENTS`    | current student directory: name, cohort, background, photo, LinkedIn |
 | `RECOGNITION` | rankings, analyst quotes, highlight tiles        |
 | `ITP_URL`     | where ITP links point (`itp.html`)               |
+
+Student photos go in `assets/students/` (square, at least 200x200 px) and
+are referenced as `photo:"assets/students/<file>.jpg"`.
 
 Empty lists show labelled placeholders; adding entries replaces them.
 List only students who agreed to appear, and only published, linkable

@@ -57,8 +57,12 @@ var INTERNSHIPS = ["Amazon", "Amtrak", "Apple Inc.", "Archemy", "Audible Inc.", 
 
 // ---------- Current students directory ----------
 // Add only students who agreed to be listed. linkedin: full profile URL.
+// Fields: name (required), cohort, background, photo, linkedin.
+// photo: path to an image file, e.g. "assets/students/jane-doe.jpg" (square, at least 200x200 px).
+//        Leave it out to show the student's initials instead.
+// linkedin: full public profile URL starting with https://www.linkedin.com/in/
 var STUDENTS = [
-  // {name:"Full name", cohort:"Fall 2026", background:"Previously: software engineer", linkedin:"https://www.linkedin.com/in/username"}
+  // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:"assets/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
 ];
 // ---------- Recognition data ----------
 // Fill with published, linkable sources only. Empty lists render placeholders.
