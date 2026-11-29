@@ -274,7 +274,7 @@ p{margin:0}
 .spec .fields span{font:500 .85rem/1 var(--mono);padding:8px 10px;border:1px solid rgba(255,255,255,.3);color:#fff}
 .spec .fields span.is{background:#fff;color:#7a1a1e;border-color:#fff;font-weight:700}
 .spec p{font-size:.92rem;color:#e3cfd1}
-.spec.hl{background:rgba(255,255,255,.07)}
+.spec.spec-hl{background:rgba(255,255,255,.07)}
 .src{font-size:.8rem;color:#c9b2b5;margin-top:10px}
 .src a{color:#e3cfd1}
 .trend-wrap{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid rgba(255,255,255,.18)}
