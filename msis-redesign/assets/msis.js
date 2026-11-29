@@ -67,7 +67,7 @@
       document.querySelectorAll(".splitbar button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
       var list=courses.filter(function(c){return c.school===side}).slice(0,6);
       var title=side==="stern"?"Stern School of Business":"Courant Computer Science";
-      detail.innerHTML='<h3>'+title+'</h3><p style="color:var(--muted);margin-top:6px">About half of the 13 courses. Sample courses:</p><ul>'+
+      detail.innerHTML='<h3>'+title+'</h3><p style="color:var(--muted);margin-top:6px">5 of the 13 courses. Sample courses:</p><ul>'+
         list.map(function(c){return '<li><span style="font-family:var(--mono);font-size:.85em">'+c.code+'</span> '+esc(c.name)+'</li>'}).join("")+
         '</ul><p style="margin-top:10px"><a href="#curriculum" data-jump="'+side+'">See all '+(side==="stern"?"Stern":"Courant")+' sample courses &rarr;</a></p>';
       detail.querySelector("[data-jump]").addEventListener("click",function(){

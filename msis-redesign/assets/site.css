@@ -195,11 +195,14 @@ p{margin:0}
 .split-caption{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin-top:8px}
 .req-detail{margin-top:22px;padding:22px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);min-height:150px}
 .req-detail ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
-.req-list{display:grid;gap:12px}
-.req-item{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:16px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-.req-item .tag{font:400 .82rem/1 var(--mono);padding:6px 8px;border-radius:6px;background:var(--red-soft);color:var(--red);white-space:nowrap}
-.req-item p{color:var(--muted);font-size:.97rem}
-.req-item strong{color:var(--fg)}
+.req-box{padding:26px 28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.req-box dl{display:grid;grid-template-columns:92px 1fr;margin:14px 0 0}
+.req-box dt,.req-box dd{padding:14px 0;border-top:1px solid var(--line)}
+.req-box dt{font:700 .74rem/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.req-box dd{margin:0;color:var(--muted);font-size:.97rem;min-width:0}
+.req-box dd strong{color:var(--fg)}
+.req-more{display:inline-block;margin-top:10px;font-weight:700;color:var(--red)}
+@media (max-width:480px){.req-box dl{grid-template-columns:1fr}.req-box dd{border-top:0;padding-top:0}}
 @media (max-width:860px){.req-grid{grid-template-columns:1fr}}
 
 /* ---------- Curriculum explorer ---------- */
