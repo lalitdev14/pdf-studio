@@ -184,7 +184,7 @@ p{margin:0}
 @media (max-width:860px){.overview{grid-template-columns:1fr;gap:32px}}
 
 /* ---------- Requirements ---------- */
-.req-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:stretch}
+.req-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:stretch}
 .req-left{display:flex;flex-direction:column;min-width:0}
 .section-head.wide{max-width:none}
 .section-head.wide .lede{max-width:none}
@@ -206,9 +206,9 @@ p{margin:0}
 .req-foot{margin-top:14px;color:var(--muted);font-size:.94rem}
 .req-foot a{font-weight:700;color:var(--red)}
 .req-box{padding:26px 28px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
-.req-box dl{display:grid;grid-template-columns:92px 1fr;margin:14px 0 0}
+.req-box dl{display:grid;grid-template-columns:108px 1fr;margin:14px 0 0}
 .req-box dt,.req-box dd{padding:14px 0;border-top:1px solid var(--line)}
-.req-box dt{font:700 .74rem/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.req-box dt{padding-right:12px;font:700 .74rem/1.6 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
 .req-box dd{margin:0;color:var(--muted);font-size:.97rem;min-width:0}
 .req-box dd strong{color:var(--fg)}
 .req-more{display:inline-block;margin-top:10px;font-weight:700;color:var(--red)}
