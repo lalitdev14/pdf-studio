@@ -42,6 +42,12 @@
   });
   document.getElementById("courseSearch").addEventListener("input",function(e){state.q=e.target.value.trim().toLowerCase();render()});
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  // Round avatar: photo when given, initials otherwise (and if the photo fails to load)
+  function avatar(photo,name,initials){
+    var fallback='<div class="av">'+esc(initials)+'</div>';
+    if(!photo) return fallback;
+    return '<img class="av" src="'+esc(photo)+'" alt="Photo of '+esc(name)+'" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="'+esc(fallback)+'">';
+  }
   function render(){
     var shown=courses.filter(function(c){
       return (state.school==="all"||c.school===state.school)&&(state.topic==="All"||c.topic===state.topic)&&
@@ -161,7 +167,7 @@
     stuGrid.innerHTML=list.length?list.map(function(x){
       var ini=x.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
       var link=/^https:\/\/(www\.)?linkedin\.com\//.test(x.linkedin||"")?'<a class="li" href="'+esc(x.linkedin)+'" target="_blank" rel="noopener">'+liIcon+'LinkedIn profile</a>':'';
-      var av=x.photo?'<img class="av" src="'+esc(x.photo)+'" alt="Photo of '+esc(x.name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;av&quot;>'+esc(ini)+'</div>\'">':'<div class="av">'+esc(ini)+'</div>';
+      var av=avatar(x.photo,x.name,ini);
       return '<div class="stu">'+av+'<div><b>'+esc(x.name)+'</b><small>'+esc([x.cohort,x.background].filter(Boolean).join(" · "))+'</small>'+link+'</div></div>';
     }).join(""):'<div class="empty" style="grid-column:1/-1">No students match your search.</div>';
   }
@@ -170,7 +176,7 @@
   if(ALUMNI.spotlights.length){
     spots.innerHTML=ALUMNI.spotlights.map(function(a){
       var ini=a.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
-      return '<div class="spot"><div class="who"><div class="av">'+esc(ini)+'</div><div><b>'+esc(a.name)+', MSIS &rsquo;'+esc(String(a.year).slice(-2))+'</b><span>'+esc(a.title)+', '+esc(a.company)+'</span></div></div><p>&ldquo;'+esc(a.quote)+'&rdquo;</p></div>';
+      return '<div class="spot"><div class="who">'+avatar(a.photo,a.name,ini)+'<div><b>'+esc(a.name)+', MSIS &rsquo;'+esc(String(a.year).slice(-2))+'</b><span>'+esc(a.title)+', '+esc(a.company)+'</span></div></div><p>&ldquo;'+esc(a.quote)+'&rdquo;</p></div>';
     }).join("");
   } else {
     spots.innerHTML=[1,2,3].map(function(){return '<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span><span class="todo">Story needed</span></span></div>'}).join("");
@@ -200,7 +206,7 @@
   var fac=FACULTY.map(function(f){
     var ini=f.name.replace(/^(Dr|Prof)\.\s*/,"").split(" ").map(function(w){return w[0]}).join("").slice(0,2);
     var tags='<span>'+esc(f.school)+'</span>'+(f.courses||[]).map(function(c){return '<a href="'+c[1]+'">'+esc(c[0])+'</a>'}).join("");
-    return '<div class="person"><div class="av">'+ini+'</div><div><h3>'+esc(f.name)+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
+    return '<div class="person">'+avatar(f.photo,f.name,ini)+'<div><h3>'+esc(f.name)+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
   });
   ["Courant","Stern","Courant"].slice(0,Math.max(0,4-FACULTY.length)).forEach(function(sch){
     fac.push('<div class="person ph"><div class="av">?</div><div><h3>Faculty name</h3><p>Title</p><div class="tags"><span>'+sch+'</span><span class="todo">Profile needed</span></div></div></div>');

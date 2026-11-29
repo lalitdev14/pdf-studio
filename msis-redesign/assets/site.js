@@ -1,5 +1,12 @@
 /* Shared behaviour for MSIS and ITP pages: hero art, mobile menu, section highlighting. */
 (function(){
+  // ---------- Hero photo (data-hero="assets/images/hero/file.jpg"), else skyline art ----------
+  var hero=document.querySelector(".phero[data-hero]");
+  if(hero&&hero.dataset.hero){
+    var probe=new Image();
+    probe.onload=function(){hero.style.backgroundImage="url('"+hero.dataset.hero+"')";hero.classList.add("has-photo");var n=hero.querySelector(".photo-note");if(n)n.hidden=true};
+    probe.src=hero.dataset.hero;
+  }
   // ---------- Placeholder hero art: dusk skyline ----------
   var cv=document.getElementById("sky");
   function drawSky(){

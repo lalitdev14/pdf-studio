@@ -42,8 +42,8 @@ Lists and interactive blocks come from `assets/msis-data.js`:
 | `RECOGNITION` | rankings, analyst quotes, highlight tiles        |
 | `ITP_URL`     | where ITP links point (`itp.html`)               |
 
-Student photos go in `assets/students/` (square, at least 200x200 px) and
-are referenced as `photo:"assets/students/<file>.jpg"`.
+Images live in `assets/images/` (hero, students, alumni, faculty,
+recognition); see `assets/images/README.md` for sizes and where each is set.
 
 Empty lists show labelled placeholders; adding entries replaces them.
 List only students who agreed to appear, and only published, linkable

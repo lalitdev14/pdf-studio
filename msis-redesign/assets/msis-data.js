@@ -35,7 +35,7 @@ var ALUMNI = {
     {value:"", label:"of alumni working in New York City"}
   ],
   spotlights: [
-    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences."}
+    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:"assets/images/alumni/full-name.jpg"}
   ]
 };
 var trends = [
@@ -47,6 +47,7 @@ var trends = [
 ];
 // ---------- Faculty data ----------
 // Add verified faculty here. Empty fields render as placeholders.
+// Optional photo on any entry: photo:"assets/images/faculty/first-last.jpg"
 var FACULTY = [
   {name:"Prof. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Innovative Technology Projects", ITP_URL]]},
   {name:"Prof. Oded Regev", title:"Director of Graduate Studies, MS Programs, Computer Science", school:"Courant", courses:[]}
@@ -58,12 +59,12 @@ var INTERNSHIPS = ["Amazon", "Amtrak", "Apple Inc.", "Archemy", "Audible Inc.", 
 // ---------- Current students directory ----------
 // Add only students who agreed to be listed. linkedin: full profile URL.
 // Fields: name (required), cohort, background, photo, linkedin.
-// photo: path to an image file, e.g. "assets/students/jane-doe.jpg" (square, at least 200x200 px).
+// photo: path to an image file, e.g. "assets/images/students/jane-doe.jpg" (square, at least 200x200 px).
 //        Leave it out to show the student's initials instead.
 // linkedin: full public profile URL starting with https://www.linkedin.com/in/
 var STUDENTS = [
   {name:"Lalit Dev Jakher", background:"Previously: Product Consultant", linkedin:"https://www.linkedin.com/in/lalit-dev-jakher-95b207155/"},
-  // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:"assets/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
+  // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:"assets/images/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
 ];
 // ---------- Recognition data ----------
 // Fill with published, linkable sources only. Empty lists render placeholders.
@@ -76,7 +77,7 @@ var RECOGNITION = {
     // {quote:"What the analyst or publication said.", name:"Analyst name", org:"Firm or publication", url:"https://..."}
   ],
   highlights: [
-    // {title:"Short title", text:"One sentence.", url:"https://...", image:"https://..."}
+    // {title:"Short title", text:"One sentence.", url:"https://...", image:"assets/images/recognition/short-title.jpg"}
   ]
 };
 var careers = [
