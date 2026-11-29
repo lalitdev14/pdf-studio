@@ -6,6 +6,7 @@
 | `students/`    | Current student cards             | square, at least 200x200 px        | `photo` in `STUDENTS` (`msis-data.js`) |
 | `alumni/`      | Alumni spotlight cards            | square, at least 200x200 px        | `photo` in `ALUMNI.spotlights` |
 | `faculty/`     | Faculty and advisor cards         | square, at least 200x200 px        | `photo` in `FACULTY` |
+| `brand/`       | Header torch (`torch.png`)        | transparent PNG                    | header in every page |
 | `recognition/` | Recognition highlight tiles       | landscape, at least 1200x800 px    | `image` in `RECOGNITION.highlights` |
 
 Use lower-case file names without spaces (for example `jane-doe.jpg`), JPG or
