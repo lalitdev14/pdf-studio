@@ -382,6 +382,34 @@ p{margin:0}
 .topics li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--red);transform:rotate(45deg)}
 @media (max-width:860px){.advisor{grid-template-columns:1fr}}
 
+/* ---------- Advisement ---------- */
+.adv-top{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start;margin-bottom:40px}
+.adv-steps,.finder{padding:26px;border:1px solid var(--line);background:var(--card);min-width:0}
+.adv-steps ol{margin:14px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:12px}
+.adv-steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.adv-steps li::before{counter-increment:a;content:counter(a);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:var(--bg);font:700 .85rem var(--display)}
+.adv-note{margin-top:18px;padding:12px 14px;background:var(--band);border-left:3px solid var(--nyu);font-size:.94rem;color:var(--muted)}
+.adv-note b{color:var(--fg)}
+.finder p{color:var(--muted);font-size:.94rem;margin-top:6px}
+.finder-label{display:block;margin-top:16px;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.finder input{width:100%;margin-top:6px;font:400 1.05rem var(--body);padding:12px 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px}
+.finder .finder-out{margin-top:14px;font-size:1rem;color:var(--fg);font-weight:600}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact{position:relative;padding:24px;border:1px solid var(--line);background:var(--card);display:grid;gap:6px;align-content:start;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.contact .range{justify-self:start;font:700 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:6px 9px;border-radius:999px}
+.contact.lead .range{color:var(--nyu);background:var(--stern-soft)}
+.contact h3{font-size:1.2rem;margin-top:6px}
+.contact .crole{color:var(--muted);font-size:.94rem}
+.contact dl{display:grid;grid-template-columns:70px 1fr;gap:8px 14px;margin:12px 0 0}
+.contact dt{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.contact dd{margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}
+.contact .mail{font-family:var(--mono);font-size:.9rem;user-select:all;overflow-wrap:anywhere}
+.copy{background:none;border:1px solid var(--line);color:var(--red);font:600 .75rem/1 var(--body);padding:5px 9px;border-radius:999px;cursor:pointer}
+.copy:hover{border-color:var(--red)}
+.contact.match{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.contact.dim{opacity:.5}
+@media (max-width:860px){.adv-top,.contacts{grid-template-columns:1fr}}
+
 /* ---------- FAQ ---------- */
 .faq{display:grid;gap:10px;max-width:860px}
 .faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -739,7 +767,7 @@ footer address{font-style:normal;line-height:1.6}
     <p class="group-label">Current students</p>
     <div class="links-grid">
       <a class="lcard" href="https://cs.nyu.edu/"><b>MSIS requirements</b><span>Degree rules and course planning.</span></a>
-      <a class="lcard" href="#advisor"><b>Student advisement</b><span>Meet with your advisor about your plan of study.</span></a>
+      <a class="lcard" href="#advisor"><b>Student advisement</b><span>Advisor approval, and who your advisor is.</span></a>
       <a class="lcard" href="https://cs.nyu.edu/"><b>Registration</b><span>How and when to register for Courant and Stern courses.</span></a>
       <a class="lcard" href="https://cs.nyu.edu/"><b>Internships</b><span>Internship rules for master's students.</span></a>
       <a class="lcard" href="https://cs.nyu.edu/"><b>Research</b><span>Research opportunities in the department.</span></a>
@@ -767,29 +795,63 @@ footer address{font-style:normal;line-height:1.6}
 <section class="section tint" id="advisor">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Advising</p>
+      <p class="eyebrow">Student advisement</p>
       <h2>Your MSIS advisor</h2>
-      <p class="lede">The program's academic leadership helps you plan your courses across Courant and Stern.</p>
+      <p class="lede">All Master's Computer Science and Information Systems students, and non-degree students, need advisor approval before they can register for courses.</p>
     </div>
-    <div class="advisor">
-      <div class="adv-card">
-        <div class="person" style="border:0;padding:0;background:none"><div class="av">JF</div><div><h3>Dr. Jean-Claude Franchitti</h3><p>Associate Director of Graduate Studies for the CS MSIS program</p></div></div>
-        <dl>
-          <dt>Department</dt><dd>Computer Science, Warren Weaver Hall, Room 305, 251 Mercer Street, New York, NY 10012</dd>
-          <dt>Email</dt><dd><span class="todo">Contact needed</span></dd>
-          <dt>Office hours</dt><dd><span class="todo">Hours needed</span></dd>
-        </dl>
+
+    <div class="adv-top">
+      <div class="adv-steps">
+        <h3>How advisor approval works</h3>
+        <ol>
+          <li>Advisor approval begins about six weeks before registration opens.</li>
+          <li>The department emails instructions to students each semester.</li>
+          <li>Review the course schedule for the upcoming semester so you know which courses you want to take.</li>
+          <li>Get approval from your advisor, then register.</li>
+        </ol>
+        <p class="adv-note"><b>Summer:</b> you do not need advisor approval. To register for a summer course, email your advisor and ask them to remove your advisor approval hold. You can still email your advisor to request a meeting about your progress and plans.</p>
       </div>
-      <div>
-        <p class="group-label" style="margin-top:0">Talk to your advisor about</p>
-        <ul class="topics">
-          <li><span>Planning your 13 courses across Stern and Courant</span></li>
-          <li><span>Registration and course selection each semester</span></li>
-          <li><span>The Information Technology Projects capstone</span></li>
-          <li><span>Keeping good academic standing (GPA of 3.0 or higher)</span></li>
-        </ul>
+      <div class="finder">
+        <h3>Find your advisor</h3>
+        <p>Your advisor depends on the first letter of your last name.</p>
+        <label for="lastName" class="finder-label">Your last name</label>
+        <input id="lastName" type="text" autocomplete="family-name" placeholder="e.g. Nguyen">
+        <p class="finder-out" id="finderOut" aria-live="polite">A&ndash;M: Betty Tsang &middot; N&ndash;Z: Cristina Domingo</p>
       </div>
     </div>
+
+    <p class="group-label">Advisors by last name</p>
+    <div class="contacts">
+      <div class="contact" data-range="A-M">
+        <span class="range">Last names A&ndash;M</span>
+        <h3>Betty Tsang</h3>
+        <p class="crole">Assistant Director, Academic Affairs, Graduate Programs</p>
+        <dl><dt>Office</dt><dd>Room 326, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3061</dd><dt>Email</dt><dd><span class="mail">btsang@cs.nyu.edu</span><button class="copy" type="button" data-copy="btsang@cs.nyu.edu">Copy</button></dd></dl>
+      </div>
+      <div class="contact" data-range="N-Z">
+        <span class="range">Last names N&ndash;Z</span>
+        <h3>Cristina Domingo</h3>
+        <p class="crole">Program Administrator, Graduate Programs</p>
+        <dl><dt>Office</dt><dd>Room 324, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3064</dd><dt>Email</dt><dd><span class="mail">cdomingo@cs.nyu.edu</span><button class="copy" type="button" data-copy="cdomingo@cs.nyu.edu">Copy</button></dd></dl>
+      </div>
+    </div>
+
+    <p class="group-label">Program leadership</p>
+    <div class="contacts">
+      <div class="contact lead">
+        <span class="range">MSIS program</span>
+        <h3>Professor Jean-Claude Franchitti</h3>
+        <p class="crole">Associate Director of Graduate Studies for the CS Master's program in Information Systems</p>
+        <dl><dt>Office</dt><dd>Room 309, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3014</dd><dt>Email</dt><dd><span class="mail">jcf@cs.nyu.edu</span><button class="copy" type="button" data-copy="jcf@cs.nyu.edu">Copy</button></dd></dl>
+      </div>
+      <div class="contact lead">
+        <span class="range">All MS programs</span>
+        <h3>Professor Oded Regev</h3>
+        <p class="crole">Director of Graduate Studies, MS Programs, Computer Science</p>
+        <dl><dt>Office</dt><dd>Room 306, Warren Weaver Hall</dd><dt>Phone</dt><dd>Ext. 8-3011</dd><dt>Email</dt><dd><span class="mail">dgs@cs.nyu.edu</span><button class="copy" type="button" data-copy="dgs@cs.nyu.edu">Copy</button></dd></dl>
+      </div>
+    </div>
+    <p class="src" style="color:var(--muted)">Details from the department's <a style="color:var(--red)" href="https://cs.nyu.edu/dynamic/masters/current-overview/student-advisement/">Student Advisement</a> page.</p>
   </div>
 </section>
 
@@ -902,7 +964,8 @@ footer address{font-style:normal;line-height:1.6}
   // ---------- Faculty data ----------
   // Add verified faculty here. Empty fields render as placeholders.
   var FACULTY = [
-    {name:"Dr. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS MSIS program", school:"Courant", courses:[["CSCI-GA.3812 Information Technology Projects", ITP_URL]]}
+    {name:"Prof. Jean-Claude Franchitti", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Information Technology Projects", ITP_URL]]},
+    {name:"Prof. Oded Regev", title:"Director of Graduate Studies, MS Programs, Computer Science", school:"Courant", courses:[]}
   ];
   var careers = [
     {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
@@ -936,6 +999,25 @@ footer address{font-style:normal;line-height:1.6}
   // ---------- Hero merge animation replay ----------
   var mg=document.getElementById("merge");
   document.getElementById("replay").addEventListener("click",function(){mg.classList.remove("play");void mg.offsetWidth;mg.classList.add("play")});
+
+
+  // ---------- Advisor finder + copy ----------
+  var ln=document.getElementById("lastName"), fo=document.getElementById("finderOut"), cards=[].slice.call(document.querySelectorAll(".contact[data-range]"));
+  ln.addEventListener("input",function(){
+    var c=(ln.value.trim().charAt(0)||"").toUpperCase();
+    cards.forEach(function(k){k.classList.remove("match","dim")});
+    if(!/[A-Z]/.test(c)){fo.innerHTML=ln.value.trim()?"Enter a last name that starts with a letter A to Z.":"A&ndash;M: Betty Tsang &middot; N&ndash;Z: Cristina Domingo";return}
+    var am=c<="M", hit=cards[am?0:1];
+    hit.classList.add("match"); cards[am?1:0].classList.add("dim");
+    fo.innerHTML="Your advisor: "+(am?"Betty Tsang (btsang@cs.nyu.edu)":"Cristina Domingo (cdomingo@cs.nyu.edu)");
+  });
+  document.querySelectorAll(".copy").forEach(function(b){
+    b.addEventListener("click",function(){
+      var t=b.dataset.copy, done=function(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1600)};
+      var fallback=function(){var m=b.previousElementSibling,r=document.createRange();r.selectNodeContents(m);var sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Selected";setTimeout(function(){b.textContent="Copy"},1600)};
+      try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
+    });
+  });
 
   // ---------- Mobile menu ----------
   var menuBtn=document.getElementById("menuBtn"), siteNav=document.getElementById("siteNav");
@@ -1061,7 +1143,7 @@ footer address{font-style:normal;line-height:1.6}
   // ---------- Faculty ----------
   var fl=document.getElementById("facultyList");
   var fac=FACULTY.map(function(f){
-    var ini=f.name.replace(/^Dr\.\s*/,"").split(" ").map(function(w){return w[0]}).join("").slice(0,2);
+    var ini=f.name.replace(/^(Dr|Prof)\.\s*/,"").split(" ").map(function(w){return w[0]}).join("").slice(0,2);
     var tags='<span>'+esc(f.school)+'</span>'+(f.courses||[]).map(function(c){return '<a href="'+c[1]+'">'+esc(c[0])+'</a>'}).join("");
     return '<div class="person"><div class="av">'+ini+'</div><div><h3>'+esc(f.name)+'</h3><p>'+esc(f.title)+'</p><div class="tags">'+tags+'</div></div></div>';
   });
