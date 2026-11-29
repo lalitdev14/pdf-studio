@@ -412,6 +412,10 @@ p{margin:0}
 .contact .range{font:700 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:6px 9px;border-radius:999px}
 .contact.lead .range{color:var(--nyu);background:var(--stern-soft)}
 .contact h3{font-size:1.08rem;margin-top:6px}
+.contacts.two{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}
+.contacts.two .contact{padding:32px 28px}
+.contacts.two .contact h3{font-size:1.3rem}
+@media (max-width:640px){.contacts.two{grid-template-columns:1fr}}
 .contact-photo{display:block;width:210px;height:210px;max-width:100%;flex:none;align-self:center;margin:0 auto 12px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
 .contact-photo.ini{display:grid;place-items:center;aspect-ratio:1;height:auto;background:var(--red-soft);color:var(--red);font:600 2.2rem var(--display)}
 .contact .crole{color:var(--muted);font-size:.94rem}
