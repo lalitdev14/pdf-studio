@@ -7,6 +7,7 @@ The only external resource is Google Fonts (Open Sans, IBM Plex Mono).
 msis-redesign/
 ├── index.html          MSIS landing page (markup only)
 ├── itp.html            ITP course page (markup only)
+├── students.html       current student profiles (photo grid from STUDENTS)
 └── assets/
     ├── site.css        shared styles: color/font tokens, light + dark themes,
     │                   Courant header, side menu, sections, components, footer
