@@ -225,6 +225,83 @@ p{margin:0}
 .role svg{color:var(--red);flex:none}
 @media (max-width:760px){.careers{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr)}.tab{flex-direction:column;align-items:flex-start;gap:4px;padding:12px;font-size:.92rem}}
 
+/* ---------- Dark bands (Why now, Community) ---------- */
+.dark{background:#2b0f13;color:#f3e9ea}
+.dark h2,.dark h3{color:#fff}
+.dark .eyebrow{color:#f19a9d}
+.dark .lede{color:#e3cfd1}
+.dark a{color:#ffb3b5}
+.why-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.why-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.why-points li{display:grid;grid-template-columns:28px 1fr;gap:12px;color:#f3e9ea}
+.why-points li::before{content:"";width:12px;height:12px;margin-top:8px;border:2px solid #f19a9d;transform:rotate(45deg)}
+.quote{margin:0;padding:28px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05)}
+.quote p{font:300 1.45rem/1.4 var(--display);color:#fff}
+.quote footer{all:unset;display:block;margin-top:16px;font-size:.9rem;color:#e3cfd1}
+.quote footer b{color:#fff;font-weight:600}
+.subhead{font:600 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#f19a9d;margin:56px 0 18px}
+.spectrum{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.18)}
+.spec{padding:20px;border-left:1px solid rgba(255,255,255,.18);display:grid;gap:12px;align-content:start}
+.spec:first-child{border-left:0}
+.spec h3{font-size:.95rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#e3cfd1}
+.spec .fields{display:flex;gap:8px;flex-wrap:wrap}
+.spec .fields span{font:500 .85rem/1 var(--mono);padding:8px 10px;border:1px solid rgba(255,255,255,.3);color:#fff}
+.spec .fields span.is{background:#fff;color:#7a1a1e;border-color:#fff;font-weight:700}
+.spec p{font-size:.92rem;color:#e3cfd1}
+.spec.hl{background:rgba(255,255,255,.07)}
+.src{font-size:.8rem;color:#c9b2b5;margin-top:10px}
+.src a{color:#e3cfd1}
+.trend-wrap{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid rgba(255,255,255,.18)}
+.ttabs{display:grid;align-content:start;border-right:1px solid rgba(255,255,255,.18)}
+.ttab{all:unset;cursor:pointer;padding:16px 18px;font-weight:600;color:#e3cfd1;border-bottom:1px solid rgba(255,255,255,.12)}
+.ttab:hover{color:#fff;background:rgba(255,255,255,.04)}
+.ttab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 #f19a9d}
+.ttab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.tpanel{padding:24px 28px;min-width:0}
+.tpanel ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.tpanel .rel{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.tpanel .rel span{font-size:.85rem;padding:6px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+.tpanel .rel code{font-family:var(--mono);font-size:.78rem;color:#f19a9d;margin-right:6px}
+.gartner{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.gartner span{font-size:.88rem;font-weight:600;padding:7px 12px;border-radius:999px;background:#fff;color:#7a1a1e}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr;gap:28px}.spectrum{grid-template-columns:1fr}.spec{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.spec:first-child{border-top:0}.trend-wrap{grid-template-columns:1fr}.ttabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}.ttab{border-bottom:0;white-space:nowrap}.ttab[aria-selected="true"]{box-shadow:inset 0 -3px 0 #f19a9d}}
+
+/* ---------- Alumni outcomes ---------- */
+.todo{display:inline-block;font:700 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--nyu);background:var(--stern-soft);border:1px dashed var(--stern);padding:4px 7px;border-radius:4px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:24px 20px;border-left:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font:300 2.6rem/1 var(--display);color:var(--red);font-variant-numeric:tabular-nums}
+.stat b.none{color:var(--muted);opacity:.45}
+.stat span{color:var(--muted);font-size:.93rem;line-height:1.4}
+.wall-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:48px 0 16px}
+.wall-bar h3{font:300 1.5rem/1.2 var(--display);text-transform:uppercase}
+#wallFilter{display:flex;flex-wrap:wrap;border-radius:18px;max-width:100%}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.emp{min-height:92px;display:grid;place-items:center;text-align:center;padding:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:1.02rem}
+.emp small{display:block;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:4px}
+.emp.ph{border-style:dashed;color:var(--muted);font-weight:600;background:var(--band)}
+.ph-note{margin-top:14px;padding:14px 16px;border:1px dashed var(--stern);background:var(--stern-soft);color:var(--fg);font-size:.93rem}
+.spots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.spot{border:1px solid var(--line);background:var(--card);padding:22px;display:grid;gap:12px;align-content:start}
+.spot .who{display:flex;gap:14px;align-items:center}
+.spot .av{width:56px;height:56px;border-radius:50%;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font:600 1.1rem var(--display);flex:none}
+.spot .who b{display:block}
+.spot .who span{font-size:.9rem;color:var(--muted)}
+.spot p{color:var(--muted);font-style:italic}
+.spot.ph{border-style:dashed}
+.roles-block{margin-top:48px}
+@media (max-width:860px){.spots{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 14px}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* ---------- BYOS / community ---------- */
+.byos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(255,255,255,.18);margin-top:8px}
+.byos > div{padding:24px;border-left:1px solid rgba(255,255,255,.18);display:grid;gap:10px;align-content:start}
+.byos > div:first-child{border-left:0}
+.byos p{color:#e3cfd1;font-size:.97rem}
+.tips{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.tips span{padding:8px 14px;border:1px solid #f19a9d;color:#fff;font-weight:600;font-size:.92rem}
+@media (max-width:860px){.byos{grid-template-columns:1fr}.byos > div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.byos > div:first-child{border-top:0}}
+
 /* ---------- FAQ ---------- */
 .faq{display:grid;gap:10px;max-width:860px}
 .faq details{border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
@@ -303,6 +380,7 @@ footer address{font-style:normal;line-height:1.6}
   <div class="wrap">
     <ul id="subnav">
       <li><a href="#overview">What Is MSIS?</a></li>
+      <li><a href="#why">Why Now</a></li>
       <li><a href="#requirements">Requirements</a></li>
       <li><a href="#curriculum">Courses</a></li>
       <li><a href="#itp">ITP Capstone</a></li>
@@ -361,6 +439,45 @@ footer address{font-style:normal;line-height:1.6}
       <div class="fact"><b>1</b><span>real-world team capstone (ITP)</span></div>
       <div class="fact"><b>3.0</b><span>minimum GPA each semester to stay in good standing</span></div>
     </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="section dark" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <p class="eyebrow">Why MSIS, why now</p>
+        <h2 style="margin-top:12px">Ready for the autonomous business era</h2>
+        <p class="lede" style="margin-top:16px">Information systems play a critical role in business and society today. The MSIS program prepares you for the new autonomous business era.</p>
+        <ul class="why-points">
+          <li><span>Learn how to maintain business operational excellence and competitiveness.</span></li>
+          <li><span>Learn how to use a growing number of innovative technologies.</span></li>
+          <li><span>Study in a diverse community of MS students with different backgrounds, and learn from each other.</span></li>
+        </ul>
+      </div>
+      <figure class="quote">
+        <p>&ldquo;An MSIS degree is most often a more precious asset than an MBA today.&rdquo;</p>
+        <footer><b>Dr. Jean-Claude Franchitti</b><br>Associate Director of Graduate Studies for the CS MSIS program</footer>
+      </figure>
+    </div>
+
+    <p class="subhead">Where information systems fits in computing</p>
+    <div class="spectrum">
+      <div class="spec"><h3>Hardware</h3><div class="fields"><span>EE</span><span>CE</span></div><p>Computing foundations and devices.</p></div>
+      <div class="spec"><h3>Software</h3><div class="fields"><span>CS</span><span>SE</span></div><p>Computing technology: algorithms, systems and software.</p></div>
+      <div class="spec hl"><h3>Organizational needs</h3><div class="fields"><span>IT</span><span class="is">IS</span><span>DS</span></div><p>Activity enabled by computing. IS focuses on digital transformation and intelligence.</p></div>
+    </div>
+    <p class="src">Based on the ACM/IEEE Computing Curricula 2020 view of computing disciplines. <a href="https://www.ccny.cuny.edu/sites/default/files/2023-10/ACM-IEEE--computing-fields-2020--excerpts.pdf">Source excerpt (PDF)</a></p>
+
+    <p class="subhead">Technology shifts MSIS students prepare for</p>
+    <div class="trend-wrap">
+      <div class="ttabs" role="tablist" aria-label="Trend area" id="trendTabs"></div>
+      <div class="tpanel" role="tabpanel" id="trendPanel" aria-live="polite"></div>
+    </div>
+    <p class="src">Trends from CB Insights Research, <i>Tech Trends 2026: 14 emerging trends to watch</i>. Course pairings are suggestions from the MSIS sample course list.</p>
+    <div class="gartner" aria-label="Gartner 2025 Hype Cycle highlights"><span>Machine customers</span><span>AI agents</span><span>Decision intelligence</span><span>Programmable money</span></div>
+    <p class="src">Innovations highlighted in the Gartner 2025 Hype Cycle for Emerging Technologies, which notes a shift toward AI that delivers consistent value inside business operations.</p>
   </div>
 </section>
 
@@ -450,18 +567,51 @@ footer address{font-style:normal;line-height:1.6}
   </div>
 </section>
 
-<!-- CAREERS -->
+<!-- CAREER OUTCOMES -->
 <section class="section" id="careers">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Where graduates go</p>
-      <h2>Management roles that need deep technical skill</h2>
-      <p class="lede">MSIS graduates have excelled in these careers.</p>
+      <p class="eyebrow">Career outcomes</p>
+      <h2>Where our alumni work</h2>
+      <p class="lede">MSIS graduates move into management roles that need deep technical skill, at software companies, in corporate IT and in consulting.</p>
     </div>
-    <div class="careers">
-      <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
-      <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
+
+    <div class="stats" id="alumniStats"></div>
+
+    <div class="wall-bar">
+      <h3>Employers of MSIS alumni</h3>
+      <div class="seg" role="group" aria-label="Industry" id="wallFilter"></div>
     </div>
+    <div class="wall" id="wall"></div>
+    <div class="ph-note" id="wallNote">Draft: add real employer names, outcome figures and alumni stories to the <code>ALUMNI</code> data in the page script. Placeholders show until then.</div>
+
+    <div class="wall-bar"><h3>Alumni spotlights</h3></div>
+    <div class="spots" id="spots"></div>
+
+    <div class="roles-block">
+      <div class="wall-bar" style="margin-top:0"><h3>Typical roles</h3></div>
+      <div class="careers">
+        <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
+        <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section dark" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your future of work</p>
+      <h2>Bring your own self</h2>
+      <p class="lede">The future of work is not about getting a degree by all means. It takes a diverse set of skills to measure up to the competition.</p>
+    </div>
+    <div class="byos">
+      <div><h3>Add value</h3><p>Be able to solve business or social problems and add value.</p></div>
+      <div><h3>Compute responsibly</h3><p>Responsible computing starts with ethical and responsible people.</p></div>
+      <div><h3>Use every resource</h3><p>The MS programs give you access to business, computing and other much-needed resources.</p></div>
+    </div>
+    <div class="tips"><span>Focus on learning how to learn</span><span>Always ask yourself the W6 questions</span><span>Now is the time to prepare</span></div>
   </div>
 </section>
 
@@ -543,6 +693,31 @@ footer address{font-style:normal;line-height:1.6}
     {code:"CSCI-GA.3812",name:"Information Technology Projects",school:"courant",topic:"Capstone",capstone:true},
     {code:"CSCI-GA.3210",name:"Introduction to Cryptography",school:"courant",topic:"CS foundations"},
     {code:"CSCI-GA.2590",name:"Natural Language Processing",school:"courant",topic:"Data & AI"}
+  ];
+
+  // ---------- Alumni outcomes data ----------
+  // Fill these in with verified figures. Empty values render as placeholders.
+  var ALUMNI = {
+    stats: [
+      {value:"", label:"of graduates employed within six months"},
+      {value:"", label:"median starting salary"},
+      {value:"", label:"MSIS alumni worldwide"},
+      {value:"", label:"of alumni working in New York City"}
+    ],
+    industries: ["Technology","Finance","Consulting","Media","Healthcare","Public sector"],
+    employers: [
+      // {name:"Company name", industry:"Technology"}
+    ],
+    spotlights: [
+      // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences."}
+    ]
+  };
+  var trends = [
+    {area:"Enterprise & work",items:["AI agents make ROI a moving target","The back office runs itself"],rel:[["TECH-GB.3336","Data Science and AI for Business"],["CSCI-GA.2590","Natural Language Processing"],["COR1-GB.2314","Operations Management"]]},
+    {area:"Finance & commerce",items:["Private becomes the new public","Stablecoins go corporate","The storefront disappears"],rel:[["TECH-GB.2364","Robo Advisors & Systematic Trading"],["TECH-GB.8850","Financial Information Systems"],["CSCI-GA.3210","Introduction to Cryptography"]]},
+    {area:"Health & bio",items:["Healthcare puts voice AI to the test","Pharma's path to self-driving labs","The unbundling of employer health plans"],rel:[["CSCI-GA.2590","Natural Language Processing"],["TECH-GB.2348","Dealing with Data"],["COR1-GB.1305","Statistics & Data Analysis"]]},
+    {area:"Industrial & national infrastructure",items:["Data centers become grid assets","Sovereign AI creates regional AI ecosystems","The commercial space race enters a new era","Defense AI startups mobilize for mass production"],rel:[["CSCI-GA.2262","Data Communications and Networks"],["CSCI-GA.2250","Operating Systems"],["CSCI-GA.2433","Database Systems"]]},
+    {area:"Physical AI & robotics",items:["AI learns how the physical world works","Robots learn to work together"],rel:[["CSCI-GA.1170","Fundamental Algorithms"],["TECH-GB.3336","Data Science and AI for Business"],["COR1-GB.2314","Operations Management"]]}
   ];
   var careers = [
     {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
@@ -643,6 +818,55 @@ footer address{font-style:normal;line-height:1.6}
     tabsEl.appendChild(b);
   });
   showCareer(1);
+
+
+  // ---------- Trend tabs ----------
+  var tt=document.getElementById("trendTabs"), tp=document.getElementById("trendPanel");
+  function showTrend(i){
+    [].forEach.call(tt.children,function(b,j){b.setAttribute("aria-selected",i===j);b.tabIndex=i===j?0:-1});
+    var t=trends[i];
+    tp.innerHTML='<h3>'+esc(t.area)+'</h3><ul>'+t.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'+
+      '<p class="src" style="margin-top:18px">Related MSIS sample courses</p><div class="rel">'+t.rel.map(function(r){return '<span><code>'+r[0]+'</code>'+esc(r[1])+'</span>'}).join("")+'</div>';
+  }
+  trends.forEach(function(t,i){
+    var b=document.createElement("button");b.className="ttab";b.type="button";b.setAttribute("role","tab");b.textContent=t.area;
+    b.addEventListener("click",function(){showTrend(i)});
+    b.addEventListener("keydown",function(e){var n=null;if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(i+1)%trends.length;if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(i-1+trends.length)%trends.length;if(n!==null){e.preventDefault();showTrend(n);tt.children[n].focus()}});
+    tt.appendChild(b);
+  });
+  showTrend(0);
+
+  // ---------- Alumni outcomes ----------
+  var hasData=ALUMNI.employers.length>0;
+  document.getElementById("alumniStats").innerHTML=ALUMNI.stats.map(function(st){
+    return '<div class="stat">'+(st.value?'<b>'+esc(st.value)+'</b>':'<b class="none">&mdash;</b>')+'<span>'+esc(st.label)+'</span>'+(st.value?'':'<span><span class="todo">Data needed</span></span>')+'</div>';
+  }).join("");
+  var wallState="All", wf=document.getElementById("wallFilter"), wall=document.getElementById("wall");
+  ["All"].concat(ALUMNI.industries).forEach(function(ind){
+    var b=document.createElement("button");b.type="button";b.textContent=ind;b.setAttribute("aria-pressed",ind==="All");
+    b.addEventListener("click",function(){wallState=ind;[].forEach.call(wf.children,function(x){x.setAttribute("aria-pressed",x===b)});renderWall()});
+    wf.appendChild(b);
+  });
+  function renderWall(){
+    if(!hasData){
+      var inds=wallState==="All"?ALUMNI.industries:[wallState], n=wallState==="All"?12:4, out="";
+      for(var i=0;i<n;i++){out+='<div class="emp ph">Employer name<small>'+esc(inds[i%inds.length])+'</small></div>'}
+      wall.innerHTML=out;return;
+    }
+    var list=ALUMNI.employers.filter(function(e){return wallState==="All"||e.industry===wallState});
+    wall.innerHTML=list.length?list.map(function(e){return '<div class="emp">'+esc(e.name)+'<small>'+esc(e.industry)+'</small></div>'}).join(""):'<div class="empty" style="grid-column:1/-1">No employers listed for this industry yet.</div>';
+  }
+  renderWall();
+  if(hasData) document.getElementById("wallNote").hidden=true;
+  var spots=document.getElementById("spots");
+  if(ALUMNI.spotlights.length){
+    spots.innerHTML=ALUMNI.spotlights.map(function(a){
+      var ini=a.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
+      return '<div class="spot"><div class="who"><div class="av">'+esc(ini)+'</div><div><b>'+esc(a.name)+', MSIS &rsquo;'+esc(String(a.year).slice(-2))+'</b><span>'+esc(a.title)+', '+esc(a.company)+'</span></div></div><p>&ldquo;'+esc(a.quote)+'&rdquo;</p></div>';
+    }).join("");
+  } else {
+    spots.innerHTML=[1,2,3].map(function(){return '<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span><span class="todo">Story needed</span></span></div>'}).join("");
+  }
 
   // ---------- Highlight current section in sub-nav ----------
   var links=[].slice.call(document.querySelectorAll("#subnav a"));
