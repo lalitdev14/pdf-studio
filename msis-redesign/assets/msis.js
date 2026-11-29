@@ -54,6 +54,7 @@
       var dot=c.school==="stern"?"s":"k", school=c.school==="stern"?"Stern":"Courant CS";
       var inner='<span class="code"><span class="dot '+dot+'"></span>'+esc(c.code)+'</span><h3>'+esc(c.name)+'</h3><div class="meta"><span>'+school+'</span><span>'+esc(c.topic)+'</span></div>';
       if(c.capstone) return '<a class="course capstone" href="'+ITP_URL+'"><span class="badge">Required</span>'+inner+'</a>';
+      if(c.required) return '<div class="course required"><span class="badge">Required</span>'+inner+'</div>';
       return '<div class="course">'+inner+'</div>';
     }).join("");
   }

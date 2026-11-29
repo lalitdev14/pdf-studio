@@ -16,7 +16,7 @@ var courses = [
   {code:"TECH-GB.3336",name:"Data Science and AI for Business: Managerial",school:"stern",topic:"Data & AI"},
   {code:"TECH-GB.2348",name:"Dealing with Data",school:"stern",topic:"Data & AI"},
   {code:"TECH-GB.8850",name:"Financial Information Systems",school:"stern",topic:"Finance"},
-  {code:"CSCI-GA.1170",name:"Fundamental Algorithms",school:"courant",topic:"CS foundations"},
+  {code:"CSCI-GA.1170",name:"Fundamental Algorithms",school:"courant",topic:"CS foundations",required:true},
   {code:"CSCI-GA.2262",name:"Data Communications and Networks",school:"courant",topic:"Software & systems"},
   {code:"CSCI-GA.2250",name:"Operating Systems",school:"courant",topic:"Software & systems"},
   {code:"CSCI-GA.2433",name:"Database Systems",school:"courant",topic:"Data & AI"},
