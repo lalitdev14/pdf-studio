@@ -525,7 +525,8 @@ img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 footer{background:var(--foot-bg);color:var(--foot-muted);border-top:1px solid var(--foot-line);font-size:.93rem}
 footer .wrap{padding-block:48px 28px}
 .fgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
-footer h4{font:700 .8rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--foot-fg);margin:0 0 14px}
+footer h4{font:700 .8rem/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--foot-fg);margin:0 0 14px}
+footer h4.foot-dept{text-transform:none;letter-spacing:0;font-size:1rem;line-height:1.4;max-width:24ch}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:var(--red);text-decoration:none}
 footer a:hover{color:var(--red-ink);text-decoration:underline}
