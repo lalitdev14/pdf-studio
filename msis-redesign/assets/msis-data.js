@@ -37,7 +37,7 @@ var ALUMNI = {
   spotlights: [
     // Fields: name, year (graduation), title, company, quote, photo, linkedin. Only name is required.
     // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:"assets/images/alumni/full-name.jpg", linkedin:"https://www.linkedin.com/in/username"}
-    {name:"Nishant Kumar", year:"2016", photo:"assets/images/alumni/nishant-kumar.jpg", linkedin:"https://www.linkedin.com/in/nishantlinkedin/"}
+    {name:"Nishant Kumar", year:"2016", title:"Vice President, Digital Lending/Mortgages Products", company:"Morgan Stanley", photo:"assets/images/alumni/nishant-kumar.jpg", linkedin:"https://www.linkedin.com/in/nishantlinkedin/"}
   ]
 };
 var trends = [
