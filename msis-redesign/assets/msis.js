@@ -174,7 +174,7 @@
       var ini=a.name.split(" ").map(function(w){return w[0]}).join("").slice(0,2);
       var role=[a.title,a.company].filter(Boolean).join(", ");
       var okLi=/^https:\/\/(www\.)?linkedin\.com\//.test(a.linkedin||"");
-      return '<div class="spot"><div class="who">'+avatar(a.photo,a.name,ini)+'<div><b>'+esc(a.name)+(a.year?', MSIS &rsquo;'+esc(String(a.year).slice(-2)):'')+'</b>'+(role?'<span>'+esc(role)+'</span>':'')+
+      return '<div class="spot"><div class="who">'+avatar(a.photo,a.name,ini)+'<div><b>'+esc(a.name)+(a.year?', <span style="white-space:nowrap">MSIS &rsquo;'+esc(String(a.year).slice(-2))+'</span>':'')+'</b>'+(role?'<span>'+esc(role)+'</span>':'')+
         (okLi?'<a class="li" href="'+esc(a.linkedin)+'" target="_blank" rel="noopener">'+liIcon+'LinkedIn profile</a>':'')+'</div></div>'+(a.quote?'<p>&ldquo;'+esc(a.quote)+'&rdquo;</p>':'')+'</div>';
     }).join("");
   } else {
