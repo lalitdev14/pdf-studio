@@ -1,0 +1,58 @@
+# NYU Courant MSIS + ITP page redesign
+
+Static pages. No framework, no build step: open `index.html` in a browser.
+The only external resource is Google Fonts (Open Sans, IBM Plex Mono).
+
+```
+msis-redesign/
+├── index.html          MSIS landing page (markup only)
+├── itp.html            ITP course page (markup only)
+└── assets/
+    ├── site.css        shared styles: color/font tokens, light + dark themes,
+    │                   Courant header, side menu, sections, components, footer
+    ├── itp.css         ITP-only styles (load after site.css)
+    ├── site.js         shared behaviour: hero skyline art, mobile menu,
+    │                   side-menu / tab highlighting of the current section
+    ├── msis-data.js    MSIS content lists (edit these to update the page)
+    ├── msis.js         MSIS interactions (needs msis-data.js first)
+    └── itp.js          ITP interactions (project phase stepper)
+```
+
+## Load order
+
+- `index.html`: `site.css`, then at the end of `<body>`: `msis-data.js`, `site.js`, `msis.js`
+- `itp.html`: `site.css`, `itp.css`, then at the end of `<body>`: `site.js`, `itp.js`
+
+## Updating content
+
+Most text is plain HTML in the two pages; each section starts with a comment
+such as `<!-- ADVISOR -->` and has an `id` the side menu links to.
+
+Lists and interactive blocks come from `assets/msis-data.js`:
+
+| Variable      | Controls                                         |
+|---------------|--------------------------------------------------|
+| `courses`     | sample courses (code, name, school, topic)       |
+| `careers`     | typical roles by employer type                   |
+| `trends`      | Why Now trend tabs and related courses           |
+| `INTERNSHIPS` | internship companies list                        |
+| `FACULTY`     | faculty cards                                    |
+| `ALUMNI`      | outcome figures and alumni spotlights            |
+| `STUDENTS`    | current student directory with LinkedIn links    |
+| `RECOGNITION` | rankings, analyst quotes, highlight tiles        |
+| `ITP_URL`     | where ITP links point (`itp.html`)               |
+
+Empty lists show labelled placeholders; adding entries replaces them.
+List only students who agreed to appear, and only published, linkable
+rankings and quotes.
+
+## Theming
+
+All colors and fonts are CSS variables on `:root` at the top of `site.css`
+(`--red` Courant crimson, `--nyu` NYU violet, `--bg`, `--fg`, ...). Dark mode
+redefines the same variables, so components need no theme-specific rules.
+
+## Demo builds
+
+`.concept` in `site.css` styles the "design concept, not an official NYU page"
+bar that demo and preview builds add at the top of `<body>`.
