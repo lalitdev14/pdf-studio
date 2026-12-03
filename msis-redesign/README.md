@@ -67,3 +67,8 @@ redefines the same variables, so components need no theme-specific rules.
 
 `.concept` in `site.css` styles the "design concept, not an official NYU page"
 bar that demo and preview builds add at the top of `<body>`.
+
+## Django CMS versions
+
+Content-only Django CMS snippets of the MSIS and ITP pages are in the
+[CRM_MSIS](https://github.com/lalitdev14/CRM_MSIS) repo.
