@@ -7,39 +7,36 @@
 <meta name="description" content="Current students in the Master of Science in Information Systems at NYU Courant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/students.css">
 </head>
 <body>
 
-<header>
-  <div class="cbar">
-    <div class="wrap">
-      <a class="clogo" href="https://cs.nyu.edu/" aria-label="NYU Courant Computer Science home">
-        <span class="mark"><span>NYU</span><i></i><span>COURANT</span></span>
-        <img class="torch" src="assets/images/brand/torch.png" alt="" width="119" height="199">
-        <span class="cs">COMPUTER SCIENCE</span>
-      </a>
-    </div>
-  </div>
-  <div class="cnav">
-    <div class="wrap">
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
-      <nav id="siteNav" aria-label="Department">
-        <ul>
-          <li><a href="https://cs.nyu.edu/">About</a></li>
-          <li><a href="https://cs.nyu.edu/">Research</a></li>
-          <li><a href="https://cs.nyu.edu/">People</a></li>
-          <li><a href="https://cs.nyu.edu/">Undergraduates</a></li>
-          <li><a href="https://cs.nyu.edu/" aria-current="page">Masters</a></li>
-          <li><a href="https://cs.nyu.edu/">Ph.D.</a></li>
-          <li><a href="https://cs.nyu.edu/">Courses</a></li>
-          <li><a href="https://cs.nyu.edu/">Jobs</a></li>
-          <li><button class="srch" type="button" aria-label="Search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg></button></li>
-        </ul>
-      </nav>
-    </div>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="https://cs.nyu.edu/" aria-label="NYU Courant Computer Science home">
+      <span class="brand-mark"><img src="assets/images/brand/torch-white.png" alt="" width="119" height="199"></span>
+      <span class="brand-word"><span class="nyu">NYU</span><i></i><span class="courant">COURANT</span></span>
+      <span class="brand-dept">Computer Science</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="siteNav">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Department">
+      <ul>
+        <li><a href="https://cs.nyu.edu/">About <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">Research <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">People <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">Undergraduates <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/" aria-current="page">Masters <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">Ph.D. <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">Courses <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+        <li><a href="https://cs.nyu.edu/">Jobs <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a></li>
+      </ul>
+    </nav>
+    <form class="head-search" role="search" onsubmit="return false">
+      <input id="siteSearch" type="search" placeholder="Search..." aria-label="Search the site">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.5-4.5"/></svg>
+    </form>
   </div>
 </header>
 
