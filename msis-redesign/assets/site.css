@@ -549,17 +549,34 @@ img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 .apply .btn-light{background:#fff;color:var(--nyu)}
 
 /* ---------- Footer ---------- */
-footer{background:var(--foot-bg);color:var(--foot-muted);border-top:1px solid var(--foot-line);font-size:.93rem}
-footer .wrap{padding-block:48px 28px}
-.fgrid{display:grid;grid-template-columns:1.3fr repeat(4,1fr);gap:28px}
-footer h4{font:700 .8rem/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--foot-fg);margin:0 0 14px}
-footer h4.foot-dept{text-transform:none;letter-spacing:0;font-size:1rem;line-height:1.4;max-width:24ch}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a{color:var(--accent);text-decoration:none}
-footer a:hover{color:var(--accent-ink);text-decoration:underline}
-footer address{font-style:normal;line-height:1.6}
-.fbottom{border-top:1px solid var(--foot-line);margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--foot-muted)}
-@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fgrid > :first-child{grid-column:1/-1}}
+/* ---------- Site footer (Courant style: violet, CTA row, quicklinks) ---------- */
+.site-foot{background:var(--nyu);color:#fff;font-size:1rem}
+.site-foot .wrap{max-width:1360px;padding-block:clamp(40px,5vw,60px) clamp(48px,6vw,72px)}
+.site-foot a{color:#fff}
+.foot-cta{display:flex;align-items:center;gap:clamp(20px,4vw,56px);flex-wrap:wrap;padding-bottom:clamp(32px,4vw,44px);border-bottom:1px solid rgba(255,255,255,.3)}
+.foot-brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
+.foot-mark{width:42px;height:42px;background:#fff;display:grid;place-items:center}
+.foot-mark img{height:30px;width:auto}
+.foot-word{display:flex;align-items:center;gap:10px;font:800 2.1rem/1 var(--display);letter-spacing:.01em;color:#fff}
+.foot-word i{width:2px;height:1.05em;background:#fff}
+.foot-pitch{flex:1;min-width:220px}
+.foot-title{font:900 clamp(1.5rem,2.4vw,1.95rem)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.005em}
+.foot-pitch p:last-child{margin-top:6px;font-size:1.15rem;letter-spacing:.01em;color:#efe6f7}
+.foot-actions{display:flex;gap:20px;flex-wrap:wrap}
+.fbtn{display:inline-block;padding:17px 28px;font:600 1.12rem/1 var(--body);text-decoration:none;border:2px solid #fff}
+.fbtn.ghost{color:#fff}
+.fbtn.ghost:hover{background:rgba(255,255,255,.12)}
+.fbtn.solid{background:#fff;color:var(--nyu)!important}
+.fbtn.solid:hover{background:#efe6f7}
+.foot-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px);padding-top:clamp(40px,5vw,60px)}
+.foot-head{font:900 clamp(1.4rem,2vw,1.75rem)/1 var(--display);text-transform:uppercase;white-space:nowrap;margin-bottom:22px}
+.foot-links ul{list-style:none;margin:0;padding:0 0 0 20px;border-left:1px solid rgba(255,255,255,.4);display:grid;gap:12px}
+.foot-links a{font-size:1.12rem;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+.foot-info{display:grid;gap:18px;align-content:start;color:#f3ecf9;font-size:.95rem;line-height:1.55}
+.foot-info strong{color:#fff}
+@media (max-width:980px){.foot-main{grid-template-columns:1fr 1fr}.foot-info{grid-column:1/-1}}
+@media (max-width:560px){.foot-main{grid-template-columns:1fr}.foot-word{font-size:1.7rem}.fbtn{padding:14px 20px;font-size:1rem}}
 
 .draft-flag{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:#330662;color:#fff;font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:var(--radius);opacity:.85}
 
