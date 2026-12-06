@@ -1,6 +1,6 @@
 /* Current students page (load after site.css). Layout follows the department's student-profile pages. */
 .sp-main{padding-block:40px 72px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));max-width:1000px}
-.sp-title{font:900 clamp(1.9rem,3.6vw,2.6rem)/1.05 var(--display);text-transform:uppercase;color:var(--accent);letter-spacing:.01em;padding-bottom:14px;border-bottom:1px solid var(--line);margin:0}
+.sp-title{font:800 clamp(1.9rem,3.6vw,2.6rem)/1.05 var(--display);text-transform:uppercase;color:var(--accent);letter-spacing:.01em;padding-bottom:14px;border-bottom:1px solid var(--line);margin:0}
 .sp-intro{color:var(--muted);margin:16px 0 0;max-width:70ch}
 .sp-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:22px 0 20px}
 .sp-count{font-size:.9rem;color:var(--muted)}
