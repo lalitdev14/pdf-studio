@@ -12,8 +12,8 @@ msis-redesign/
     ├── site.css        shared styles: color/font tokens, light + dark themes,
     │                   Courant header, side menu, sections, components, footer
     ├── itp.css         ITP-only styles (load after site.css)
-    ├── site.js         shared behaviour: hero skyline art, mobile menu,
-    │                   side-menu / tab highlighting of the current section
+    ├── site.js         shared helpers (window.U: esc, ini, av, chips, tabs, …),
+    │                   side menu, mobile menu, hero art, section highlighting
     ├── msis-data.js    MSIS content lists (edit these to update the page)
     ├── msis.js         MSIS interactions (needs msis-data.js first)
     └── itp.js          ITP interactions (project phase stepper)
@@ -48,6 +48,7 @@ Lists and interactive blocks come from `assets/msis-data.js`:
 | `ALUMNI`      | outcome figures and alumni spotlights            |
 | `STUDENTS`    | current student directory: name, cohort, background, photo, LinkedIn |
 | `RECOGNITION` | rankings, analyst quotes, highlight tiles        |
+| `REQS`        | Stern / Courant requirements breakdown           |
 | `ITP_URL`     | where ITP links point (`itp.html`)               |
 
 Images live in `assets/images/` (hero, students, alumni, faculty,
@@ -72,3 +73,10 @@ bar that demo and preview builds add at the top of `<body>`.
 
 Content-only Django CMS snippets of the MSIS and ITP pages are in the
 [CRM_MSIS](https://github.com/lalitdev14/CRM_MSIS) repo.
+
+## Code conventions
+
+- Plain modern JavaScript, one small IIFE per file, no libraries.
+- Shared helpers live once in `site.js` on `window.U`; page scripts destructure what they need.
+- Content lives in `msis-data.js`; scripts only render it.
+- Short, descriptive names (`showCourses`, `tabs`, `chips`) with a one-line comment per helper and section.

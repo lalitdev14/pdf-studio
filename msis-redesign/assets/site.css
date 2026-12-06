@@ -1,7 +1,7 @@
 /* NYU Courant MSIS + ITP redesign: shared styles.
-   Visual language follows the Courant Institute site (courant.nyu.edu): white header with the
-   violet torch mark, heavy uppercase headlines with a bright-violet second line, square violet
-   buttons with a cut corner, and a violet stats band. Tokens first, then components by section. */
+   Follows the Courant Institute site (courant.nyu.edu): NYU Perstare type, white header with
+   the violet torch mark, heavy uppercase headlines with a highlighted word, square violet
+   buttons, cut-corner link cards and violet bands. Tokens first, then components by section. */
 :root{
   --accent:#57068C;        /* NYU violet: primary accent (links, buttons, active states) */
   --accent-ink:#460573;    /* deep violet: hover, dark bands */
@@ -34,7 +34,6 @@
   --band-highlight:#B681D4;
   color-scheme:light only;
 }
-
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -93,14 +92,7 @@ p{margin:0}
 .banner .wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-block:10px;font-weight:600;font-size:.95rem;text-align:center}
 .banner a{color:var(--nyu);background:#fff;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:var(--radius)}
 
-/* ---------- Program title + tabs (CMU-style) ---------- */
-.prog{background:var(--bg)}
-.prog .wrap{padding-block:28px 6px}
-.prog .crumbs{font-size:.85rem;color:var(--muted);margin-bottom:6px}
-.prog .crumbs a{color:var(--muted);text-decoration:none}
-.prog .crumbs a:hover{color:var(--accent);text-decoration:underline}
-.prog h1{font:300 clamp(2.2rem,5.5vw,3.6rem)/1.1 var(--display);letter-spacing:-.01em;color:var(--fg)}
-.prog h1 small{display:block;font-size:.34em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+/* ---------- In-page section tabs (phones) ---------- */
 .ptabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .ptabs ul{display:flex;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none}
 .ptabs ul::-webkit-scrollbar{display:none}
@@ -110,7 +102,7 @@ p{margin:0}
 .ptabs a:hover{color:var(--accent)}
 .ptabs a.active{color:var(--accent);border-bottom-color:var(--accent)}
 
-/* ---------- Photo hero with overlay box ---------- */
+/* ---------- Hero: photo or drawn skyline, with overlay box ---------- */
 .phero{position:relative;overflow:hidden;background:var(--nyu);min-height:clamp(340px,42vw,500px);display:flex;align-items:flex-end}
 .phero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .phero .wrap{position:relative;width:100%;display:flex;justify-content:flex-start;padding-block:clamp(28px,5vw,56px)}
@@ -276,7 +268,7 @@ p{margin:0}
 .role svg{color:var(--accent);flex:none}
 @media (max-width:760px){.careers{grid-template-columns:1fr}.tabs{grid-template-columns:repeat(3,1fr)}.tab{flex-direction:column;align-items:flex-start;gap:4px;padding:12px;font-size:.92rem}}
 
-/* ---------- Dark bands (Why now, Community) ---------- */
+/* ---------- Violet bands (Why Now, Bring Your Own Self) ---------- */
 .dark{background:var(--band-violet);color:#efe8f6}
 .dark h2,.dark h3{color:#fff}
 .dark .eyebrow{color:var(--band-highlight)}
@@ -329,11 +321,7 @@ p{margin:0}
 .stat span{color:var(--muted);font-size:.93rem;line-height:1.4}
 .wall-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:48px 0 16px}
 .wall-bar h3{font:800 1.45rem/1.15 var(--display);text-transform:uppercase;letter-spacing:-.005em}
-#wallFilter{display:flex;flex-wrap:wrap;border-radius:18px;max-width:100%}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.emp{min-height:92px;display:grid;place-items:center;text-align:center;padding:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:1.02rem}
-.emp small{display:block;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:4px}
-.emp.ph{border-style:dashed;color:var(--muted);font-weight:600;background:var(--band)}
+
 .ph-note{margin-top:14px;padding:14px 16px;border:1px dashed var(--stern);background:var(--stern-soft);color:var(--fg);font-size:.93rem}
 .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px;justify-content:start}
 .spot{border:1px solid var(--line);background:var(--card);padding:22px;display:grid;gap:12px;align-content:start}
@@ -351,7 +339,7 @@ p{margin:0}
 .roles-block{margin-top:48px}
 @media (max-width:860px){.spots{justify-content:center}.stats{grid-template-columns:1fr 1fr}.stat{padding:20px 14px}.stat:nth-child(3){border-left:0;padding-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* ---------- BYOS / community ---------- */
+/* ---------- Bring Your Own Self ---------- */
 .byos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid rgba(255,255,255,.18);margin-top:8px}
 .byos > div{padding:24px;border-left:1px solid rgba(255,255,255,.18);display:grid;gap:10px;align-content:start}
 .byos > div:first-child{border-left:0}
@@ -413,13 +401,7 @@ p{margin:0}
 .person .tags a{color:var(--accent)}
 .person.ph{border-style:dashed}
 .advisor{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.adv-card{padding:28px;border:1px solid var(--line);background:var(--card);display:grid;gap:14px}
-.adv-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0}
-.adv-card dt{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.adv-card dd{margin:0}
-.topics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.topics li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
-.topics li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--accent);transform:rotate(45deg)}
+
 @media (max-width:860px){.advisor{grid-template-columns:1fr}}
 
 /* ---------- Advisement ---------- */
@@ -485,7 +467,6 @@ img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 .stu.ph{border-style:dashed}
 .stu.ph .li{color:var(--muted)}
 
-
 /* ---------- Recognition ---------- */
 .hl-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .hl{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff;text-decoration:none;overflow:hidden;background:#1e0533}
@@ -533,7 +514,6 @@ img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 .apply p{opacity:.9;margin-top:8px}
 .apply .btn-light{background:#fff;color:var(--nyu)}
 
-/* ---------- Footer ---------- */
 /* ---------- Site footer (Courant style: violet, CTA row, quicklinks) ---------- */
 .site-foot{background:var(--nyu);color:#fff;font-size:1rem}
 .site-foot .wrap{max-width:1360px;padding-block:clamp(40px,5vw,60px) clamp(48px,6vw,72px)}
@@ -562,8 +542,6 @@ img.av{display:block;object-fit:cover;border:2px solid var(--line);padding:0}
 .foot-info strong{color:#fff}
 @media (max-width:980px){.foot-main{grid-template-columns:1fr 1fr}.foot-info{grid-column:1/-1}}
 @media (max-width:560px){.foot-main{grid-template-columns:1fr}.foot-word{font-size:1.7rem}.fbtn{padding:14px 20px;font-size:1rem}}
-
-.draft-flag{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:#330662;color:#fff;font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:var(--radius);opacity:.85}
 
 /* ---------- Design-concept notice (demo builds only) ---------- */
 .concept{background:#1d1824;color:#fff;font:600 .9rem/1.4 var(--body);text-align:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}

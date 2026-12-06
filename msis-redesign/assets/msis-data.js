@@ -25,6 +25,23 @@ var courses = [
   {code:"CSCI-GA.2590",name:"Natural Language Processing",school:"courant",topic:"Data & AI"}
 ];
 
+// ---------- Requirements breakdown (Stern / Courant bar) ----------
+// rows: [number of courses, what they are, detail]
+var REQS = {
+  all: {title:"How the 13 courses add up", intro:"39 credits in total, 3 credits per course unless noted.", rows:[
+    ["5","Stern School of Business","Business core and technology courses"],
+    ["5","Courant Computer Science","Algorithms, core systems and CS electives"],
+    ["1","Innovative Technology Projects","The required CSCI-GA.3812 capstone"],
+    ["2","Electives","From either CS or Stern. At most 21 credits can be taken at Stern."]]},
+  stern: {title:"Stern School of Business", intro:"5 of the 13 courses.", rows:[
+    ["2","General business core courses","6 credits"],
+    ["3","Technology courses","9 credits from Stern's technology (TECH-GB) courses"]]},
+  courant: {title:"Courant Computer Science", intro:"5 of the 13 courses.", rows:[
+    ["1","Fundamental Algorithms","CSCI-GA.1170, required"],
+    ["2","Core systems courses","Two of: Data Communications and Networks, Operating Systems, Database Systems"],
+    ["2","CS electives","Computing in Finance (MATH-GA.2041) can count as one"]]}
+};
+
 // ---------- Alumni outcomes data ----------
 // Fill these in with verified figures. Empty values render as placeholders.
 var ALUMNI = {
