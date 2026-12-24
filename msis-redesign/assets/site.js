@@ -85,12 +85,9 @@
           ["Experience", I + "#experience"],
           ["Career pathway", I + "#career"],
           ["Approach", I + "#approach"],
-          ["What you practice", I + "#practice"],
-          ["Course details", I + "#details"],
-          ["ITP requirements", I + "#requirements"]]]]],
+          ["What you practice", I + "#practice"]]]]],
       ["People", [
         ["Alumni", M + "#careers"],
-        ["Recognition", M + "#recognition"],
         ["Current Students", M + "#students", "cur", page === "students", [
           ["Student profiles", "students.html", page === "students"],
           ["MSIS Requirements", D + "requirements-for-masters-in-information-systems/"],
@@ -138,13 +135,11 @@
     img.onload = () => {
       hero.style.backgroundImage = `url('${hero.dataset.hero}')`;
       hero.classList.add("has-photo");
-      const note = hero.querySelector(".photo-note");
-      if (note) note.hidden = true;
     };
     img.src = hero.dataset.hero;
   }
 
-  /** Draw the placeholder skyline (two rows of buildings with lit windows). */
+  /** Draw the hero skyline (two rows of buildings with lit windows). */
   const sky = () => {
     const cv = $("sky");
     if (!cv) return;

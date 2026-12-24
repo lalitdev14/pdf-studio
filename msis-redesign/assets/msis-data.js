@@ -1,5 +1,5 @@
 /* MSIS page content. Edit these lists to update the page.
-   Empty lists (ALUMNI, STUDENTS, RECOGNITION) render as placeholders. */
+   Sections with an empty list stay hidden. */
 
 // ---------- Data (from the current MSIS page) ----------
 var ITP_URL = "itp.html";
@@ -43,8 +43,8 @@ var REQS = {
 };
 
 // ---------- Alumni outcomes data ----------
-// Fill these in with verified figures. Empty values render as placeholders.
 var ALUMNI = {
+  // Outcome figures: put the verified number in value. A card without one shows a dash.
   stats: [
     {value:"", label:"of graduates employed within six months"},
     {value:"", label:"median starting salary"},
@@ -52,8 +52,7 @@ var ALUMNI = {
     {value:"", label:"of alumni working in New York City"}
   ],
   spotlights: [
-    // Fields: name, year (graduation), title, company, quote, photo, linkedin. Only name is required.
-    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:"assets/images/alumni/full-name.jpg", linkedin:"https://www.linkedin.com/in/username"}
+    // Fields: name (required), year, title, company, quote, photo, linkedin.
     {name:"Nishant Kumar", year:"2016", title:"Vice President, Digital Lending/Mortgages Products", company:"Morgan Stanley", photo:"assets/images/alumni/nishant-kumar.jpg", linkedin:"https://www.linkedin.com/in/nishantlinkedin/"}
   ]
 };
@@ -65,8 +64,7 @@ var trends = [
   {area:"Physical AI & robotics",items:["AI learns how the physical world works","Robots learn to work together"],rel:[["CSCI-GA.1170","Fundamental Algorithms"],["TECH-GB.3336","Data Science and AI for Business"],["COR1-GB.2314","Operations Management"]]}
 ];
 // ---------- Faculty data ----------
-// Add verified faculty here. Empty fields render as placeholders.
-// Optional photo on any entry: photo:"assets/images/faculty/first-last.jpg"
+// Fields: name, title, school, courses ([label, url] pairs), photo (optional).
 var FACULTY = [
   {name:"Prof. Jean-Claude Franchitti", photo:"assets/images/faculty/jean-claude-franchitti.jpg", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Innovative Technology Projects", ITP_URL]]}
 ];
@@ -75,29 +73,11 @@ var FACULTY = [
 var INTERNSHIPS = ["Amazon", "Amtrak", "Apple Inc.", "Archemy", "Audible Inc.", "Beacon Platform Inc.", "BGCCCI", "BMW North America LLC (BMW NA)", "ByteDance Inc.", "Cantor Fitzgerald", "Catalyzing Innovation", "Cboe Holdings", "Center for Biomedical Imaging, NYU Department of Radiology", "Coinbase, Inc.", "Colgate-Palmolive", "Data For the Common Good", "EP YAYING", "Evidenza", "Fauna Robotics Inc.", "Floma", "Gainey McKenna & Egleston", "GEICO", "Goldman Sachs", "Google", "Gradient LLC", "HighPoint Technologies, Inc.", "Howard University College of Medicine", "Hume.ai", "Indiglobe IT Solutions Inc.", "Intapp", "Interactive Brokers Group", "International Flavors & Fragrances (IFF)", "Intuitive Surgical", "Joyson Safety Systems", "JPMorgan Chase", "Kenco Group", "Kenco Logistics Group", "KFC Corporation", "KMC, Inc.", "Knaq Inc.", "Ladder Capital Corp", "Lenovo", "LIW Ironworks", "Machrotech LLC (Cahoot)", "Mamon11", "Maplyzer LLC", "Mavenir Systems, Inc.", "Memorial Sloan Kettering Cancer Center", "Microsoft Corporation", "Midea America Corp", "Monvik Info Solutions", "Moore Capital Management", "MultiPlan", "NBCUniversal Inc.", "Nethermind", "Nova XR", "NVIDIA Corporation", "NYU Langone Health", "PayPal", "Qualcomm", "Rally Sports Venture", "Ramp", "Renesas Electronics", "Retensa, LLC", "Salesforce", "Smartsheet, Inc.", "Snowflake Inc."];
 
 // ---------- Current students directory ----------
-// Add only students who agreed to be listed. linkedin: full profile URL.
-// Fields: name (required), cohort, background, photo, linkedin.
-// photo: path to an image file, e.g. "assets/images/students/jane-doe.jpg" (square, at least 200x200 px).
-//        Leave it out to show the student's initials instead.
-// linkedin: full public profile URL starting with https://www.linkedin.com/in/
+// List only students who agreed to appear. Fields: name (required), cohort, background,
+// photo (square, at least 200x200 px; without one the card shows initials), linkedin (full profile URL).
 var STUDENTS = [
   {name:"Lalit Dev Jakher", photo:"assets/images/students/lalit-dev-jakher.jpg", background:"Previously: Product Consultant", linkedin:"https://www.linkedin.com/in/lalit-dev-jakher-95b207155/"},
-  // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:"assets/images/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
 ];
-// ---------- Recognition data ----------
-// Fill with published, linkable sources only. Empty lists render placeholders.
-var RECOGNITION = {
-  rankings: [
-    // {headline:"#N in Category", source:"Publisher, Year", url:"https://..."}
-  ],
-  moreUrl: "",
-  quotes: [
-    // {quote:"What the analyst or publication said.", name:"Analyst name", org:"Firm or publication", url:"https://..."}
-  ],
-  highlights: [
-    // {title:"Short title", text:"One sentence.", url:"https://...", image:"assets/images/recognition/short-title.jpg"}
-  ]
-};
 var careers = [
   {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
   {key:"it",label:"IT departments",roles:["CIO","VP of IT operations","Systems architect","Internal requirements analyst","Development team leader"]},

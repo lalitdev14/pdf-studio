@@ -1,13 +1,11 @@
 /* MSIS page: hero replay, advisor finder, course explorer, requirements,
-   tabs, alumni, students, recognition and faculty.
+   tabs, alumni, students and faculty.
    Content comes from msis-data.js; helpers (U) from site.js. */
 (() => {
   const { $, esc, av, isLi, uniq, val, pick, chips, tabs, LI } = U;
 
-  /** Repeat a placeholder card n times. */
-  const ph = (n, html) => html.repeat(n);
-  /** Dashed "data needed" label. */
-  const todo = t => `<span class="todo">${t}</span>`;
+  /** Hide a block when it has nothing to show. */
+  const hideIf = (none, el) => { if (none) el.hidden = true; };
   /** "1 role" / "3 roles". */
   const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   /** LinkedIn link, only for a real profile URL. */
@@ -97,8 +95,9 @@
   }, "ttab");
 
   // ---------- Alumni outcome figures ----------
-  $("alumniStats").innerHTML = ALUMNI.stats.map(s => `<div class="stat">${s.value ? `<b>${esc(s.value)}</b>` : '<b class="none">&mdash;</b>'}` +
-    `<span>${esc(s.label)}</span>${s.value ? "" : `<span>${todo("Data needed")}</span>`}</div>`).join("");
+  $("alumniStats").innerHTML = ALUMNI.stats.map(s => `<div class="stat">${s.value ? `<b>${esc(s.value)}</b>` : '<b class="none" aria-label="Figure not yet available">&mdash;</b>'}` +
+    `<span>${esc(s.label)}</span></div>`).join("");
+  hideIf(!ALUMNI.stats.length, $("alumniStats"));
 
   // ---------- Internship companies: search, A–Z filter, first 18 then all ----------
   const comps = [...INTERNSHIPS].sort((a, b) => a.localeCompare(b)), co = { q: "", letter: "All", all: false }, more = $("coMore");
@@ -122,56 +121,28 @@
   // ---------- Current students (STUDENTS in msis-data.js) ----------
   const sf = { q: "", cohort: "All" };
   const showStudents = () => {
-    if (!STUDENTS.length) {
-      $("stuGrid").innerHTML = ph(6, `<div class="stu ph"><div class="av">?</div><div><b>Student name</b><small>Cohort</small><span class="li">${LI}LinkedIn profile</span></div></div>`);
-      return;
-    }
     const list = STUDENTS.filter(s => (sf.cohort === "All" || s.cohort === sf.cohort) && s.name.toLowerCase().includes(sf.q));
     $("stuGrid").innerHTML = list.length ? list.map(s => `<div class="stu">${av(s.photo, s.name)}<div><b>${esc(s.name)}</b>` +
       `<small>${esc([s.cohort, s.background].filter(Boolean).join(" · "))}</small>${liLink(s.linkedin)}</div></div>`).join("") : empty("No students match your search.");
   };
-  if (STUDENTS.length) {
-    $("stuNote").hidden = true;
-    chips($("stuCohorts"), ["All", ...uniq(STUDENTS.map(s => s.cohort))], c => { sf.cohort = c; showStudents(); });
-  } else $("stuCohorts").hidden = true;
+  const cohorts = uniq(STUDENTS.map(s => s.cohort));
+  if (cohorts.length > 1) chips($("stuCohorts"), ["All", ...cohorts], c => { sf.cohort = c; showStudents(); });
+  else $("stuCohorts").hidden = true;
   $("stuSearch").oninput = e => { sf.q = val(e.target); showStudents(); };
   showStudents();
+  hideIf(!STUDENTS.length, $("stuBlock"));
 
   // ---------- Alumni spotlights ----------
-  $("spots").innerHTML = ALUMNI.spotlights.length
-    ? ALUMNI.spotlights.map(a => {
-        const role = [a.title, a.company].filter(Boolean).join(", ");
-        const year = a.year ? `, <span style="white-space:nowrap">MSIS &rsquo;${esc(String(a.year).slice(-2))}</span>` : "";
-        return `<div class="spot"><div class="who">${av(a.photo, a.name)}<div><b>${esc(a.name)}${year}</b>${role ? `<span>${esc(role)}</span>` : ""}` +
-          `${liLink(a.linkedin)}</div></div>${a.quote ? `<p>&ldquo;${esc(a.quote)}&rdquo;</p>` : ""}</div>`;
-      }).join("")
-    : ph(3, `<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span>${todo("Story needed")}</span></div>`);
-
-  // ---------- Recognition: highlight tiles, analyst quotes, rankings ----------
-  const R = RECOGNITION;
-  if (R.rankings.length || R.quotes.length || R.highlights.length) $("recNote").hidden = true;
-  const tiles = R.highlights.length ? R.highlights : [
-    { title: "Ranking highlight", text: "A headline ranking or award for the program.", ph: 1 },
-    { title: "Diverse community", text: "A story about MSIS students and their backgrounds.", ph: 1 },
-    { title: "Leader in innovation", text: "A Courant or Stern research or industry highlight.", ph: 1 }];
-  $("hlTiles").innerHTML = tiles.slice(0, 3).map(h => {
-    const tag = h.url ? "a" : "div", art = h.image ? ` style="background-image:url('${esc(h.image)}')"` : "";
-    return `<${tag} class="hl"${h.url ? ` href="${esc(h.url)}"` : ""}><div class="art"${art}></div><div class="cap"><h3>${esc(h.title)}</h3>` +
-      `<p>${esc(h.text)}</p>${h.ph ? todo("Story needed") : ""}</div></${tag}>`;
+  $("spots").innerHTML = ALUMNI.spotlights.map(a => {
+    const role = [a.title, a.company].filter(Boolean).join(", ");
+    const year = a.year ? `, <span style="white-space:nowrap">MSIS &rsquo;${esc(String(a.year).slice(-2))}</span>` : "";
+    return `<div class="spot"><div class="who">${av(a.photo, a.name)}<div><b>${esc(a.name)}${year}</b>${role ? `<span>${esc(role)}</span>` : ""}` +
+      `${liLink(a.linkedin)}</div></div>${a.quote ? `<p>&ldquo;${esc(a.quote)}&rdquo;</p>` : ""}</div>`;
   }).join("");
-  const quotes = R.quotes.length ? R.quotes : Array(3).fill({ quote: "A short quote from an industry analyst or publication about the program.", name: "Analyst name", org: "Firm or publication", ph: 1 });
-  $("quotes").innerHTML = quotes.map(q => `<figure class="qcard${q.ph ? " ph" : ""}"><blockquote>${esc(q.quote)}</blockquote><figcaption><b>${esc(q.name)}</b>${esc(q.org)}` +
-    `${q.url ? ` &middot; <a href="${esc(q.url)}">Read</a>` : ""}${q.ph ? `<br><span class="todo" style="margin-top:8px">Quote needed</span>` : ""}</figcaption></figure>`).join("");
-  const ranks = R.rankings.length ? R.rankings : Array(2).fill({ headline: "#N in Category", source: "Ranking publisher", ph: 1 });
-  $("ranks").innerHTML = ranks.map(r => `<div class="rank"><h3>${esc(r.headline)}</h3><p>${r.url ? `<a href="${esc(r.url)}">${esc(r.source)}</a>` : esc(r.source)}</p>` +
-    `${r.ph ? todo("Ranking needed") : ""}</div>`).join("");
-  const rankMore = $("ranksMore");
-  if (R.moreUrl) rankMore.href = R.moreUrl; else rankMore.hidden = true;
+  hideIf(!ALUMNI.spotlights.length, $("spotBlock"));
 
-  // ---------- Faculty (FACULTY in msis-data.js), padded to 4 with placeholders ----------
+  // ---------- Faculty (FACULTY in msis-data.js) ----------
   const people = FACULTY.map(f => `<div class="person">${av(f.photo, f.name)}<div><h3>${esc(f.name).replace(/-/g, "‑")}</h3><p>${esc(f.title)}</p>` +
     `<div class="tags"><span>${esc(f.school)}</span>${(f.courses || []).map(([t, url]) => `<a href="${url}">${esc(t)}</a>`).join("")}</div></div></div>`);
-  ["Courant", "Stern", "Courant"].slice(0, Math.max(0, 4 - FACULTY.length)).forEach(s => people.push(
-    `<div class="person ph"><div class="av">?</div><div><h3>Faculty name</h3><p>Title</p><div class="tags"><span>${s}</span>${todo("Profile needed")}</div></div></div>`));
   $("facultyList").innerHTML = people.join("");
 })();
