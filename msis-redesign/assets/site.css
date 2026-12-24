@@ -76,8 +76,8 @@ p{margin:0}
 .head-search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 
 .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:9px 14px;font:600 .9rem var(--chrome);cursor:pointer}
-@media (max-width:1440px){.brand-dept{display:none}}
-@media (max-width:1240px){
+.brand-dept{display:none}   /* no room beside eight menu items and the search box */
+@media (max-width:1340px){
   .menu-btn{display:block}
   .site-head .wrap{flex-wrap:wrap;padding-block:16px}
   .site-nav{display:none;flex-basis:100%;order:3}
