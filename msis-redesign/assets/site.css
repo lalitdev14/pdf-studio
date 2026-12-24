@@ -344,7 +344,7 @@ p{margin:0}
 @media (max-width:860px){.byos{grid-template-columns:1fr}.byos > div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.byos > div:first-child{border-top:0}}
 
 /* ---------- Side menu layout ---------- */
-.layout{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1360px;margin-inline:auto}   /* same column as the header */
 .content{min-width:0}
 .side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding-block:32px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:20px}
 .side h4{font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
