@@ -1,6 +1,5 @@
 /* ITP course page: page-specific styles (load after site.css). */
 /* ================= ITP page ================= */
-.banner a.back{background:#fff}
 .itp-hero .pbox{max-width:820px}
 .pbox .code-eyebrow{font:600 .74rem/1.5 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--nyu)}
 
