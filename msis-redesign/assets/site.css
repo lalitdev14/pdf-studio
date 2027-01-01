@@ -363,10 +363,8 @@ p{margin:0}
 .side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding-block:32px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:20px}
 .side h4{font:700 .72rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
 .side h4:not(:first-child){margin-top:28px}
-.side a.side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px;padding:11px 14px;
-  font:700 .76rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-  background:var(--accent-soft);border:1px solid var(--accent);border-left:1px solid var(--accent);border-radius:var(--radius)}
-.side a.side-head:hover,.side a.side-head:focus-visible{background:var(--accent);color:#fff}
+.side a.side-back{display:flex;align-items:center;gap:10px;margin:0 0 24px;padding:11px 14px;font:600 .92rem/1.2 var(--body);white-space:nowrap;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius)}
+.side a.side-back:hover,.side a.side-back:focus-visible{background:var(--accent);color:#fff}
 .side ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .side a{display:block;text-decoration:none;color:var(--fg);font-weight:600;font-size:.95rem;padding:8px 12px;border-left:3px solid transparent}
 .side a:hover{color:var(--accent);background:var(--band)}

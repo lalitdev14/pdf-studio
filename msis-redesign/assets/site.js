@@ -77,7 +77,7 @@
     const N = "https://cs.nyu.edu/dynamic/masters/incoming-overview/";
     const D = "https://cs.nyu.edu/dynamic/masters/current-overview/";
     const groups = [
-      ["MSIS program", M || "./", [   // heading doubles as a button to the MSIS page
+      ["MSIS program", [
         ["Overview", M + "#overview"],
         ["Why Now", M + "#why"],
         ["Requirements", M + "#requirements"],
@@ -88,14 +88,14 @@
           ["Career pathway", I + "#career"],
           ["Approach", I + "#approach"],
           ["What you practice", I + "#practice"]]]]],
-      ["People", null, [
+      ["People", [
         ["Alumni", M + "#careers"],
         ["Current Students", M + "#students"],
         ["Student profiles", "students.html", page === "students"],
         ["Faculty", M + "#faculty"],
         ["Advisor", M + "#advisor"]]],
       // The cs.nyu.edu MASTERS sidebar, link for link.
-      ["Masters", null, [
+      ["Masters", [
         ["Prospective Students", P, "pros", true, [
           ["MSCS", P + "masters-in-computer-science-mscs/"],
           ["MSIS", P + "masters-of-science-in-information-systems-msis/", true],
@@ -127,10 +127,10 @@
         `<button class="sub-toggle" type="button" aria-expanded="${open}" aria-controls="sub-${id}" aria-label="Show ${esc(t)} links">${chev}</button></div>` +
         `<ul class="sub" id="sub-${id}"${open ? "" : " hidden"}>${sub.map(link).join("")}</ul></li>`;
     };
-    const arrow = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-    // A group heading with a link is drawn as a button (MSIS program); the others are plain labels.
-    const head = (title, href) => href ? `<a class="side-head" href="${href}">${title}${arrow}</a>` : `<h4>${title}</h4>`;
-    side.innerHTML = groups.map(([title, href, items]) => `${head(title, href)}<ul>${items.map(item).join("")}</ul>`).join("") +
+    const back = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+    // A button back to the department site, then the menu groups.
+    side.innerHTML = `<a class="side-back" href="https://cs.nyu.edu/">${back}Computer Science</a>` +
+      groups.map(([title, items]) => `<h4>${title}</h4><ul>${items.map(item).join("")}</ul>`).join("") +
       `<a class="side-apply" href="${M}#apply">Apply for Fall 2027</a>`;
 
     /** Open or close a sub-list. */
