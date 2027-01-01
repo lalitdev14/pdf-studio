@@ -73,6 +73,8 @@
     const page = side.dataset.page || "msis";
     const M = page === "msis" ? "" : "index.html";   // MSIS page prefix
     const I = page === "itp" ? "" : "itp.html";      // ITP page prefix
+    const P = "https://cs.nyu.edu/dynamic/masters/prospective-overview/";
+    const N = "https://cs.nyu.edu/dynamic/masters/incoming-overview/";
     const D = "https://cs.nyu.edu/dynamic/masters/current-overview/";
     const groups = [
       ["MSIS program", [
@@ -88,9 +90,24 @@
           ["What you practice", I + "#practice"]]]]],
       ["People", [
         ["Alumni", M + "#careers"],
-        ["Current Students", M + "#students", "cur", page === "students", [
-          ["Student profiles", "students.html", page === "students"],
+        ["Current Students", M + "#students"],
+        ["Student profiles", "students.html", page === "students"],
+        ["Faculty", M + "#faculty"],
+        ["Advisor", M + "#advisor"]]],
+      // The cs.nyu.edu MASTERS sidebar, link for link.
+      ["Masters", [
+        ["Prospective Students", P, "pros", true, [
+          ["MSCS", P + "masters-in-computer-science-mscs/"],
+          ["MSIS", P + "masters-of-science-in-information-systems-msis/", true],
+          ["MS-CEI", "https://cs.nyu.edu/ms-cei/index.html"],
+          ["FAQ", P + "masters-program-admissions-faqs/"]]],
+        ["Incoming Students", N, "inc", false, [
+          ["Checklist", N + "checklist-for-incoming-students/"],
+          ["Orientation", N + "orientation-archive/"]]],
+        ["Current Students", D, "cur", false, [
+          ["MSCS Requirements", D + "requirements-for-masters-in-computer-science/"],
           ["MSIS Requirements", D + "requirements-for-masters-in-information-systems/"],
+          ["MS-CEI Requirements", "https://cs.nyu.edu/ms-cei/program_requirements.html"],
           ["Student Advisement", D + "student-advisement/"],
           ["Registration", D + "registration-information-for-masters-students/"],
           ["Internships", D + "ms-internships/"],
@@ -98,8 +115,7 @@
           ["Academic Integrity Policy", D + "policy-rules/"],
           ["Forms", D + "forms/"],
           ["FAQ", D + "faqs-for-current-masters-students/"]]],
-        ["Faculty", M + "#faculty"],
-        ["Advisor", M + "#advisor"]]]
+        ["Resources", "https://cs.nyu.edu/dynamic/masters/resources/"]]]
     ];
     const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
     const link = ([t, href, here]) => `<li><a href="${href}"${here === true ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a></li>`;

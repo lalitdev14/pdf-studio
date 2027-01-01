@@ -41,13 +41,18 @@
 
   // ---------- Course explorer: filter by school, topic and search ----------
   const cf = { school: "all", topic: "All", q: "" }, schools = [...document.querySelectorAll(".seg button")];
+  /** Where a course is described: the Stern bulletin page for its prefix, or the CS catalog entry. */
+  const courseUrl = c => c.school === "stern"
+    ? "https://bulletins.nyu.edu/graduate/business/courses/" + c.code.split(".")[0].toLowerCase() + "/"
+    : "https://cs.nyu.edu/dynamic/courses/catalog/#" + c.code.toLowerCase().replace(/[.\s]/g, "");
   /** One course card; required courses get a badge, the capstone links to the ITP page. */
   const course = c => {
     const stern = c.school === "stern";
     const body = (c.capstone || c.required ? '<span class="badge">Required</span>' : "") +
       `<span class="code"><span class="dot ${stern ? "s" : "k"}"></span>${esc(c.code)}</span><h3>${esc(c.name)}</h3>` +
       `<div class="meta"><span>${stern ? "Stern" : "Courant CS"}</span><span>${esc(c.topic)}</span></div>`;
-    return c.capstone ? `<a class="course capstone" href="${ITP_URL}">${body}</a>` : `<div class="course${c.required ? " required" : ""}">${body}</div>`;
+    if (c.capstone) return `<a class="course capstone" href="${ITP_URL}">${body}</a>`;
+    return `<a class="course${c.required ? " required" : ""}" href="${courseUrl(c)}">${body}</a>`;
   };
   const showCourses = () => {
     const list = courses.filter(c => (cf.school === "all" || c.school === cf.school) &&
