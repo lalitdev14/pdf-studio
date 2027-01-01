@@ -124,6 +124,68 @@
     side.querySelectorAll(".sub-link").forEach(a => a.addEventListener("click", () => toggle(a.nextElementSibling, true)));
   }
 
+  // ---------- Department menu: the same links as the cs.nyu.edu top menu ----------
+  const navList = $("navList");
+  if (navList) {
+    const C = "https://cs.nyu.edu/";
+    const cal = ["Calendar", C + "dynamic/calendar/graduate/"];
+    const menu = [
+      ["About", C + "home/about/", [
+        ["News & Events", C + "dynamic/news/"], ["Directions", C + "home/about/directions.html"],
+        ["Contacts", C + "dynamic/about/contacts/"]]],
+      ["Research", C + "dynamic/research/research-overview/", [
+        ["Overview", C + "dynamic/research/research-overview/"], ["Centers", C + "dynamic/research/research-centers/"],
+        ["Areas", C + "dynamic/research/areas/"], ["Faculty Achievements", C + "dynamic/people/achievements/"],
+        ["Theses & Reports", C + "dynamic/reports/"], ["Colloquium", C + "dynamic/news/colloquium/"],
+        ["Seminars", C + "home/research/seminars.html"]]],
+      ["People", C + "home/people/", [
+        ["Faculty", C + "dynamic/people/faculty/"], ["Researchers", C + "dynamic/people/researchers/"],
+        ["Administration & Staff", C + "dynamic/people/staff/"], ["Ph.D. Students", C + "dynamic/people/phd_students/"],
+        ["Alumni", C + "home/people/alumni.html"], ["In Memoriam", C + "home/people/in_memoriam.html"],
+        ["Courant Directory (login required)", "https://cims.nyu.edu/webapps/directory/?hide_photos=1"]]],
+      ["Undergraduates", C + "dynamic/undergraduates/overview/", [
+        ["Overview", C + "dynamic/undergraduates/overview/"], ["CS Major", C + "dynamic/undergraduates/cs-major/"],
+        ["CS Minor", C + "dynamic/undergraduates/cs-minor/"], ["Calendar", C + "dynamic/calendar/undergraduate/"],
+        ["Resources", C + "dynamic/undergraduates/resources/"], ["Achievements", C + "dynamic/undergraduates/achievements/"]]],
+      ["Masters", C + "dynamic/masters/prospective-overview/", [
+        ["Prospective Students", C + "dynamic/masters/prospective-overview/"], ["Incoming Students", C + "dynamic/masters/incoming-overview/"],
+        ["Current Students", C + "dynamic/masters/current-overview/"], cal,
+        ["Resources", C + "dynamic/masters/resources/"], ["Achievements", C + "dynamic/achievements/masters/"]], true],
+      ["Ph.D.", C + "dynamic/phd/index/", [
+        ["Overview", C + "dynamic/phd/index/"], ["Admissions", C + "dynamic/phd/admissions/"],
+        ["Degree Requirements", C + "dynamic/phd/degree_requirements/"], cal,
+        ["Resources", C + "dynamic/phd/resources/"], ["Achievements", C + "dynamic/achievements/phd/"]]],
+      ["Courses", C + "home/courses/", [
+        ["Course Catalog", C + "dynamic/courses/catalog/"], ["Course Schedule", C + "dynamic/courses/schedule/"]]],
+      ["Jobs", C + "home/jobs/", [
+        ["Job Openings", C + "dynamic/jobs/openings/"], ["Prospective Employers", C + "dynamic/jobs/employers/"]]]
+    ];
+    const chev = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    // Each item: the label opens its section page; the arrow opens the dropdown.
+    navList.innerHTML = menu.map(([t, href, sub, here], i) =>
+      `<li><a href="${href}"${here ? ' aria-current="page"' : ""}>${esc(t)}</a>` +
+      `<button class="nav-caret" type="button" aria-expanded="false" aria-controls="drop-${i}" aria-label="Show ${esc(t)} links">${chev}</button>` +
+      `<ul class="drop" id="drop-${i}">${sub.map(([s, u]) => `<li><a href="${u}">${esc(s)}</a></li>`).join("")}</ul></li>`).join("");
+
+    /** Open one dropdown and close the others (or close all with null). */
+    const openDrop = li => navList.querySelectorAll(":scope > li").forEach(x => {
+      const on = x === li && !x.classList.contains("open");
+      x.classList.toggle("open", on);
+      x.querySelector(".nav-caret").setAttribute("aria-expanded", on);
+    });
+    navList.querySelectorAll(".nav-caret").forEach(b => b.onclick = e => { e.stopPropagation(); openDrop(b.parentNode); });
+    document.addEventListener("click", e => { if (!navList.contains(e.target)) openDrop(null); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") openDrop(null); });
+  }
+
+  // ---------- Site search: results from cs.nyu.edu only ----------
+  const search = $("headSearch");
+  if (search) search.onsubmit = e => {
+    e.preventDefault();
+    const q = $("siteSearch").value.trim();
+    if (q) location.href = "https://www.google.com/search?q=" + encodeURIComponent("site:cs.nyu.edu " + q);
+  };
+
   // ---------- Mobile menu ----------
   const btn = $("menuBtn"), nav = $("siteNav");
   if (btn && nav) btn.onclick = () => btn.setAttribute("aria-expanded", nav.classList.toggle("open"));

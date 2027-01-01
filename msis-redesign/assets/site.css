@@ -69,7 +69,16 @@ p{margin:0}
 .site-nav{flex:1;min-width:0}
 .site-nav ul{display:flex;justify-content:center;flex-wrap:nowrap;gap:clamp(8px,1.1vw,22px);list-style:none;margin:0;padding:0}
 .site-nav a{display:inline-flex;align-items:center;gap:6px;color:var(--fg);text-decoration:none;font:400 .98rem/1 var(--chrome);padding:10px 2px;white-space:nowrap;border-bottom:2px solid transparent}
-.site-nav a svg{color:var(--muted)}
+.site-nav ul li{position:relative;display:flex;align-items:center}
+.nav-caret{background:none;border:0;padding:6px 4px;margin-left:-2px;color:var(--muted);cursor:pointer;line-height:0}
+.nav-caret:hover,.nav-caret:focus-visible{color:var(--accent)}
+.site-nav .drop{display:none;position:absolute;top:100%;left:-12px;z-index:60;min-width:230px;flex-direction:column;align-items:stretch;gap:0;
+  background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--accent);box-shadow:0 10px 24px rgba(0,0,0,.08);padding:8px 0}
+.site-nav .drop li{display:block}
+.site-nav .drop a{display:block;padding:9px 18px;border:0;white-space:nowrap;font-size:.92rem}
+.site-nav .drop a:hover{background:var(--accent-soft);color:var(--accent)}
+.site-nav ul li.open > .drop{display:flex}
+@media (hover:hover){.site-nav ul li:hover > .drop{display:flex}}
 .site-nav a:hover,.site-nav a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
 .head-search{position:relative;flex:none;width:clamp(150px,14vw,190px)}
 .head-search input{width:100%;font:400 1rem var(--chrome);padding:11px 40px 11px 16px;border:1px solid #c9c4cf;border-radius:3px;background:var(--bg);color:var(--fg)}
@@ -84,6 +93,11 @@ p{margin:0}
   .site-nav.open{display:block}
   .site-nav ul{flex-direction:column;align-items:flex-start;gap:0}
   .site-nav a{padding:12px 0}
+  .site-nav ul li{flex-wrap:wrap;width:100%}
+  .site-nav ul li > a{flex:1}
+  .site-nav .drop,.site-nav ul li:hover > .drop{display:none;position:static;flex-basis:100%;box-shadow:none;border:0;border-left:2px solid var(--line);padding:0 0 8px 14px;min-width:0}
+  .site-nav ul li.open > .drop{display:flex}
+  .site-nav .drop a{padding:8px 0;white-space:normal}
   .head-search{order:2}}
 @media (max-width:560px){.brand-word{font-size:1.35rem}.head-search{display:none}}
 
