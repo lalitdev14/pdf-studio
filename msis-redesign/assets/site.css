@@ -317,20 +317,24 @@ p{margin:0}
 .spec-tag{position:absolute;top:18px;right:18px;font:700 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:#57068C;padding:6px 8px;border-radius:var(--radius)}
 .src{font-size:.8rem;color:#bfaed0;margin-top:10px}
 .src a{color:#ddd0ea}
-.trend-wrap{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid rgba(255,255,255,.18)}
-.ttabs{display:grid;align-content:start;border-right:1px solid rgba(255,255,255,.18)}
-.ttab{all:unset;cursor:pointer;padding:16px 18px;font-weight:600;color:#ddd0ea;border-bottom:1px solid rgba(255,255,255,.12)}
-.ttab:hover{color:#fff;background:rgba(255,255,255,.04)}
-.ttab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 3px 0 0 #c9a0ec}
-.ttab:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-.tpanel{padding:24px 28px;min-width:0}
-.tpanel ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
-.tpanel .rel{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
-.tpanel .rel span{font-size:.85rem;padding:6px 10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.tpanel .rel code{font-family:var(--mono);font-size:.85rem;color:#c9a0ec;margin-right:6px}
+/* Technology shifts: white tab cards and a white panel, the open tab in bright violet (matches the IS diagram) */
+.trend-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+.ttabs{display:grid;gap:8px;align-content:start}
+.ttab{all:unset;cursor:pointer;padding:14px 16px;font-weight:600;color:var(--accent);background:#fff;border-radius:var(--radius);border-left:4px solid #d9c3ea;box-shadow:0 6px 18px rgba(20,0,40,.18)}
+.ttab:hover{border-left-color:#9100E4}
+.ttab[aria-selected="true"]{color:#fff;background:linear-gradient(140deg,#9100E4,#57068C);border-left-color:#fff;box-shadow:0 0 0 2px #fff,0 10px 26px rgba(145,0,228,.45)}
+.ttab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tpanel{padding:24px 28px;min-width:0;background:#fff;color:var(--fg);border-radius:var(--radius);border-top:4px solid #9100E4;box-shadow:0 10px 26px rgba(20,0,40,.22)}
+.tpanel h3{color:var(--accent);font-size:1.15rem}
+.tpanel ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--fg)}
+.tpanel li::marker{color:#9100E4}
+.tpanel .src{color:var(--muted)}
+.tpanel .rel{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.tpanel .rel span{font-size:.85rem;padding:6px 10px;border-radius:var(--radius);background:var(--accent-soft);color:var(--fg);border:1px solid #d9c3ea}
+.tpanel .rel code{font-family:var(--mono);font-size:.85rem;font-weight:600;color:var(--accent);margin-right:6px}
 .gartner{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.gartner span{font-size:.88rem;font-weight:600;padding:7px 12px;border-radius:var(--radius);background:#fff;color:#330662}
-@media (max-width:860px){.why-grid{grid-template-columns:1fr;gap:28px}.spectrum{grid-template-columns:1fr}.spec-arrow{padding:8px 0;transform:rotate(90deg)}.trend-wrap{grid-template-columns:1fr}.ttabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}.ttab{border-bottom:0;white-space:nowrap}.ttab[aria-selected="true"]{box-shadow:inset 0 -3px 0 #c9a0ec}}
+.gartner span{font-size:.88rem;font-weight:600;padding:7px 12px;border-radius:var(--radius);background:#fff;color:#57068C;border-left:4px solid #9100E4}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr;gap:28px}.spectrum{grid-template-columns:1fr}.spec-arrow{padding:8px 0;transform:rotate(90deg)}.trend-wrap{grid-template-columns:1fr}.ttabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding:4px 4px 10px}.ttab{white-space:nowrap}}
 
 /* ---------- Alumni outcomes ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
