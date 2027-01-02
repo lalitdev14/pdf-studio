@@ -298,15 +298,23 @@ p{margin:0}
 .quote footer{all:unset;display:block;margin-top:16px;font-size:.9rem;color:#ddd0ea}
 .quote footer b{color:#fff;font-weight:600}
 .subhead{font:600 .8rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#c9a0ec;margin:56px 0 18px}
-.spectrum{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgba(255,255,255,.18)}
-.spec{padding:20px;border-left:1px solid rgba(255,255,255,.18);display:grid;gap:12px;align-content:start}
-.spec:first-child{border-left:0}
-.spec h3{font-size:.95rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ddd0ea}
+/* Where IS fits: three layers as white cards with arrows; the MSIS layer in bright violet */
+.spectrum{display:grid;grid-template-columns:1fr auto 1fr auto 1.15fr;align-items:stretch}
+.spec{position:relative;display:grid;gap:12px;align-content:start;padding:22px;background:#fff;color:var(--fg);
+  border-radius:var(--radius);border-top:4px solid #d9c3ea;box-shadow:0 10px 26px rgba(20,0,40,.22)}
+.spec:nth-of-type(2){border-top-color:#b681d4}
+.spec .lvl{font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.spec h3{font-size:1rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
 .spec .fields{display:flex;gap:8px;flex-wrap:wrap}
-.spec .fields span{font:500 .85rem/1 var(--mono);padding:8px 10px;border:1px solid rgba(255,255,255,.3);color:#fff}
-.spec .fields span.is{background:#fff;color:#330662;border-color:#fff;font-weight:700}
-.spec p{font-size:.92rem;color:#ddd0ea}
-.spec.spec-hl{background:rgba(255,255,255,.07)}
+.spec .fields span{font:600 .85rem/1 var(--mono);padding:8px 10px;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);border:1px solid #d9c3ea}
+.spec p{font-size:.92rem;color:var(--muted)}
+.spec-arrow{display:grid;place-items:center;padding:0 10px;color:#d9c3ea}
+.spec.spec-hl{background:linear-gradient(140deg,#9100E4,#57068C);color:#fff;border-top-color:#fff;box-shadow:0 0 0 2px #fff,0 14px 34px rgba(145,0,228,.45)}
+.spec.spec-hl .lvl,.spec.spec-hl p{color:#f1e6fb}
+.spec.spec-hl h3{color:#fff}
+.spec.spec-hl .fields span{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+.spec.spec-hl .fields span.is{background:#fff;color:#57068C;border-color:#fff;font-weight:800;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.spec-tag{position:absolute;top:18px;right:18px;font:700 .68rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:#57068C;padding:6px 8px;border-radius:var(--radius)}
 .src{font-size:.8rem;color:#bfaed0;margin-top:10px}
 .src a{color:#ddd0ea}
 .trend-wrap{display:grid;grid-template-columns:260px 1fr;gap:0;border:1px solid rgba(255,255,255,.18)}
@@ -322,7 +330,7 @@ p{margin:0}
 .tpanel .rel code{font-family:var(--mono);font-size:.85rem;color:#c9a0ec;margin-right:6px}
 .gartner{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .gartner span{font-size:.88rem;font-weight:600;padding:7px 12px;border-radius:var(--radius);background:#fff;color:#330662}
-@media (max-width:860px){.why-grid{grid-template-columns:1fr;gap:28px}.spectrum{grid-template-columns:1fr}.spec{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.spec:first-child{border-top:0}.trend-wrap{grid-template-columns:1fr}.ttabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}.ttab{border-bottom:0;white-space:nowrap}.ttab[aria-selected="true"]{box-shadow:inset 0 -3px 0 #c9a0ec}}
+@media (max-width:860px){.why-grid{grid-template-columns:1fr;gap:28px}.spectrum{grid-template-columns:1fr}.spec-arrow{padding:8px 0;transform:rotate(90deg)}.trend-wrap{grid-template-columns:1fr}.ttabs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.18)}.ttab{border-bottom:0;white-space:nowrap}.ttab[aria-selected="true"]{box-shadow:inset 0 -3px 0 #c9a0ec}}
 
 /* ---------- Alumni outcomes ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
